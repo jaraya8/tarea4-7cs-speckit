@@ -1,0 +1,10 @@
+# macOS
+.DS_Store
+
+# Claude Code — configuración local de cada persona, no del proyecto
+.claude/settings.local.json
+
+# Nota deliberada: com/ y spec/ NO se ignoran.
+# Los COM y los fragmentos son la evidencia del pipeline. Versionarlos es lo que
+# permite reejecutar los skills sobre la misma entrada y comparar salidas: sin eso
+# la trazabilidad no es reproducible y las métricas no se pueden auditar.
