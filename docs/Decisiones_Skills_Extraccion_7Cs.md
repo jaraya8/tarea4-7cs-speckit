@@ -230,12 +230,51 @@ ejercitar; el corpus del PDF sí los trae (`Público general`).
 
 ---
 
-## 11. Estado
+## 11. La capa de mapeo y el choque con las plantillas reales
 
-Construido: los seis skills, el contrato común y el índice, en `.claude/skills/`, que es la
-ruta de descubrimiento de Claude Code. Se activan solos.
+Los seis skills `7cs-*-map`, más `7cs-spec-compose` y `7cs-spec-audit`, se construyeron
+después, contra Spec Kit v0.15.2 ya instalado. Su contrato común es
+`.claude/skills/_shared/mapeo-spec.md`.
 
-Pendiente inmediato:
+**El hallazgo que obligó a rediseñar el mapeo:** las plantillas reales de Spec Kit no son
+las que el PDF asume. `spec.md` no tiene §Contexto, §Perfiles, §Integraciones,
+§Restricciones ni §Fuera de alcance; tiene `## User Scenarios & Testing`,
+`## Requirements`, `## Success Criteria` y `## Assumptions`. Los criterios de éxito son
+`SC-nnn`, no `CE-n`. Los comandos son `/speckit-specify` con guion, y para Claude Code son
+skills, no slash commands. La tabla completa de divergencias está en §10 de
+`mapeo-spec.md`.
 
-- Correr los seis contra `docs/canvasv1/` y emitir los COM reales — única forma de saber si
-  los vocabularios y las geometrías aguantan en la práctica.
+Consecuencia de método: **el mapeo se ancló a las plantillas instaladas, no al PDF.** Si
+`specify` las regenera en una actualización, esa tabla es lo primero que hay que revisar.
+
+**La decisión de la prioridad.** La plantilla de Spec Kit exige priorizar las historias de
+usuario (P1/P2/P3, cada una un MVP independiente). El PDF dice explícitamente que el
+pipeline no prioriza, porque los canvas no expresan valor ni urgencia. Se resolvió emitiendo
+`[NEEDS CLARIFICATION: prioridad no declarada en el canvas]` en lugar de un valor.
+
+Se evaluaron y descartaron dos alternativas: derivar la prioridad de alguna señal del canvas
+—no hay ninguna, sería invención con apariencia de método— y poner todo en P1 —que es la
+misma invención, disfrazada de default. La consecuencia asumida es que `/speckit-plan` no
+puede ordenar fases hasta que `/speckit-clarify` cierre esa duda. Se prefirió un pipeline
+que se detiene a uno que decide sin evidencia.
+
+---
+
+## 12. Estado
+
+Construido: los catorce skills, los dos contratos comunes y el índice, en `.claude/skills/`,
+que es la ruta de descubrimiento de Claude Code. Se activan solos.
+
+**Ninguno se ha ejecutado todavía.** Hasta que se corran, su calidad es una hipótesis.
+
+Pendiente inmediato, en este orden:
+
+1. Correr los seis `extract` contra `docs/canvasv1/` y emitir los COM reales — única forma
+   de saber si los vocabularios y las geometrías aguantan en la práctica.
+2. Correr los seis `map` sobre esos COM, componer y auditar. La métrica que importa no es
+   que el pipeline termine, sino **C = 1,00 con T = 0**.
+3. Comparar el resultado contra un inventario de post-its hecho a mano, al menos en dos
+   tableros. Sin ese contraste, la cobertura mide consistencia interna, no fidelidad.
+4. Pegar los prompts en Spec Kit y verificar que `/speckit-analyze` no reporte
+   inconsistencias atribuibles al mapeo. Si las reporta, son defectos de regla y se corrigen
+   en la tabla del skill, no improvisando en el prompt.

@@ -1,14 +1,29 @@
-# Skills de extracción 7Cs → COM
+# Pipeline 7Cs → Spec Kit
 
-Seis skills, uno por tipo de canvas del framework 7Cs. Cada uno lee **una imagen** de un
-tablero (PNG, o una página de PDF) y emite su **Canvas Object Model (COM)**: el JSON
-canónico con el contenido literal del tablero, post-it por post-it, con coordenadas.
+Catorce skills que convierten los tableros del framework 7Cs en los prompts que alimentan
+Spec Kit, con una traza por post-it y una duda por cada vacío del tablero.
 
-Copian; no interpretan. Toda interpretación es trabajo de la capa siguiente.
+La tesis del método: **la conversión canvas → especificación no es interpretación libre, es
+una tabla.** Un canvas, una vista, un skill, un destino.
 
-## Los seis
+```
+imágenes ──▶ [ 6 × extract ] ──▶ COM ──▶ [ 6 × map ] ──▶ fragmentos ──▶ [ compose ] ──▶ prompts
+   │                                                                                       │
+   └── docs/canvasv1/                                                        [ audit ] ◀───┘
+                                                                                 │
+                                                                    C · A · T · V + veredicto
+```
 
-| Skill | Título del tablero que lo activa | Secciones | Instancias por entrega |
+---
+
+## Etapa A · Extracción (6 skills)
+
+Cada uno lee **una imagen** de un tablero y emite su **Canvas Object Model (COM)**: el JSON
+canónico con el contenido literal, post-it por post-it, con coordenadas.
+
+**Copian; no interpretan.**
+
+| Skill | Título del tablero que lo activa | Secciones | Instancias |
 |---|---|---|---|
 | [`7cs-business-context-extract`](7cs-business-context-extract/SKILL.md) | `Business Context Canvas` | 10 | 1 |
 | [`7cs-architectural-context-extract`](7cs-architectural-context-extract/SKILL.md) | `Architectural Context Canvas` | 10 | 1 |
@@ -17,16 +32,69 @@ Copian; no interpretan. Toda interpretación es trabajo de la capa siguiente.
 | [`7cs-functional-extract`](7cs-functional-extract/SKILL.md) | `Functional Canvas` | 16 | **N** (una por bundle) |
 | [`7cs-deployment-extract`](7cs-deployment-extract/SKILL.md) | `Deployment Canvas` | 15 | 1 |
 
-El contrato que comparten —esquema del COM, identificadores, procedimiento, guardrails y
-criterios de aceptación— vive en [`_shared/extraccion-com.md`](_shared/extraccion-com.md)
-y es su SSOT. Cada `SKILL.md` aporta solo lo propio de su canvas: el vocabulario cerrado
-de secciones, la geometría del tablero y sus errores de lectura característicos.
+Contrato común: [`_shared/extraccion-com.md`](_shared/extraccion-com.md).
+
+## Etapa B · Mapeo (6 skills)
+
+Cada uno toma **un COM** y emite un fragmento de prompt, su tabla de trazas y sus dudas.
+Acá sí se interpreta, pero solo según tabla: cada sección tiene exactamente un destino.
+
+| Skill | Consume | Destino principal |
+|---|---|---|
+| [`7cs-business-context-map`](7cs-business-context-map/SKILL.md) | `business_context` | Contexto, perfiles, entidades, índice de áreas. **Ningún FR** |
+| [`7cs-architectural-context-map`](7cs-architectural-context-map/SKILL.md) | `architectural_context` | Principios de `constitution.md`, criterios de éxito, restricciones |
+| [`7cs-system-context-map`](7cs-system-context-map/SKILL.md) | `system_context` | FR de frontera con prefijo `INT`, alcance por complemento |
+| [`7cs-structural-map`](7cs-structural-map/SKILL.md) | `structural` | `plan.md` + **el censo de bundles y sus prefijos** |
+| [`7cs-functional-map`](7cs-functional-map/SKILL.md) | `functional` (×N) | FR por bundle, entidades, escenarios |
+| [`7cs-deployment-map`](7cs-deployment-map/SKILL.md) | `deployment` | `plan.md` + los pocos NFR de operación que ascienden |
+
+Contrato común: [`_shared/mapeo-spec.md`](_shared/mapeo-spec.md). Ahí viven el vocabulario
+cerrado de destinos, las siete reglas de reescritura R1–R7, la forma canónica de cada
+artefacto y **las divergencias declaradas** respecto del documento fuente.
+
+**Orden obligatorio:** `structural-map` antes que `functional-map`, porque emite la tabla de
+prefijos que este necesita.
+
+## Etapa C · Cierre (2 skills)
+
+| Skill | Qué hace |
+|---|---|
+| [`7cs-spec-compose`](7cs-spec-compose/SKILL.md) | Ordena los fragmentos, deduplica entre canvas por trazabilidad y emite tres prompts listos para pegar, más el anexo de trazas y las dudas ordenadas por impacto |
+| [`7cs-spec-audit`](7cs-spec-audit/SKILL.md) | Calcula C, A, T y V, y **falla la corrida** si `C < 1` o `T > 0` |
+
+---
+
+## Encaje con Spec Kit
+
+Spec Kit v0.15.2 está instalado en este workspace (`.specify/`, y los skills `speckit-*`).
+
+| Prompt que emite el pipeline | Comando de Spec Kit |
+|---|---|
+| `prompt-constitution.md` | `/speckit-constitution` — una vez por proyecto |
+| `prompt-specify.md` | `/speckit-specify` |
+| `dudas.md` | `/speckit-clarify` |
+| `prompt-plan.md` | `/speckit-plan` — **solo después de cerrar las dudas** |
+| — | `/speckit-tasks`, `/speckit-analyze`, `/speckit-implement` |
+
+**Regla de orden estricta:** nunca `/speckit-plan` con dudas abiertas. El agente elegirá por
+omisión periodicidades, esquemas y permisos, y esas elecciones quedarán en el código sin que
+nadie las haya decidido.
+
+## Las métricas
+
+| | Definición | Meta |
+|---|---|---|
+| **C** · cobertura | trazas / post-its | **1,00** — es una igualdad, y bloquea |
+| **A** · ambigüedad | dudas / requisitos | sin meta; mide cuánto le falta al canvas |
+| **T** · contaminación técnica | tecnologías en `spec` | **0** — bloquea |
+| **V** · verificabilidad | FR con escenario / FR de comportamiento | 1,00 |
+
+---
 
 ## Activación en Claude Code
 
-Viven en `.claude/skills/`, que es la ruta de descubrimiento: Claude Code los carga solos y
-se invocan con `/7cs-<canvas>-extract`. Conviven acá con los diez skills `speckit-*` que
-instaló `specify init`.
+Viven en `.claude/skills/`, que es la ruta de descubrimiento: Claude Code los carga solos.
+Conviven acá con los diez skills `speckit-*` que instaló `specify init`.
 
 `_shared/` no tiene `SKILL.md`, así que no se descubre como skill: es material que cada
 `SKILL.md` referencia por ruta relativa.
@@ -37,44 +105,39 @@ instaló `specify init`.
   CC BY-SA 4.0. El vocabulario de secciones se transcribió de los rótulos impresos en los
   tableros de [`docs/canvasv1/`](../../docs/canvasv1/), que son esa plantilla.
 - **Método:** *De canvas 7Cs a especificaciones ejecutables con Spec Kit* (DCC, Diploma de
-  Postítulo en Ingeniería de Software) — esquema del COM (Fig. 3), regla de oro del paso 3
-  y contrato de skill del paso 5.1.
+  Postítulo en Ingeniería de Software) — esquema del COM (Fig. 3), tablas de mapeo (Parte 3),
+  reglas R1–R7 (paso 6) y métricas (paso 9).
+- **Plantillas de destino:** Spec Kit v0.15.2, en `.specify/templates/`. **No** las que el
+  documento fuente asume; ver §10 de `_shared/mapeo-spec.md`.
 
 ## Decisiones de diseño que conviene conocer
 
 - **Ingesta distribuida, no centralizada.** El documento fuente propone un
-  `7cs-canvas-ingest` único que clasifica y segmenta todas las páginas de una entrega. Acá
-  se distribuyó en seis skills, uno por canvas, porque la entrada es una imagen por
-  tablero: si ya se sabe qué canvas se está procesando, un clasificador central no aporta
-  y sí agrega un punto de falla. Cada skill verifica el título y se detiene si no calza.
-- **El color no se registra.** No es semántico en este corpus: en los tableros de
-  Almacén Conectado hay post-its morados que dicen "(preliminar)" y otros que no, y un
-  celeste suelto. Sin convención declarada, leerlo sería inventar.
-- **Identificadores por sección.** `{delivery_id}-{ABREV}-{nn}`, correlativo dentro de
-  cada sección. El documento fuente usa dos convenciones distintas en sus ejemplos
-  (`E1-BO-01` y `E1-SCC-14`); se adoptó la primera, que es estable si se agrega un post-it
-  en medio del tablero.
-- **Vacío ≠ "No aplica".** Una sección sin post-its va a `empty_sections`. Un post-it cuyo
-  texto dice "No aplica" es un sticky normal. La diferencia es lo que permite después
-  distinguir una decisión de un olvido.
-- **Ilegible se declara, no se adivina.** Los post-its que no se puedan leer con confianza
-  van a `unreadable[]` con su bbox, para que alguien recorte la imagen y verifique.
+  `7cs-canvas-ingest` único que clasifica y segmenta todas las páginas. Acá se distribuyó en
+  seis skills, uno por canvas, porque la entrada es una imagen por tablero: si ya se sabe qué
+  canvas se procesa, un clasificador central no aporta y sí agrega un punto de falla.
+- **El color no se registra.** No es semántico en este corpus y no hay convención declarada.
+- **Identificadores por sección.** `{delivery_id}-{ABREV}-{nn}`, estable si se agrega un
+  post-it en medio del tablero.
+- **Vacío ≠ "No aplica".** Una sección sin post-its va a `empty_sections`; un post-it que
+  *dice* "No aplica" es un sticky normal. La diferencia separa decisión de olvido.
+- **Ilegible se declara, no se adivina.** Va a `unreadable[]` con su bbox.
+- **El pipeline no prioriza.** La plantilla de Spec Kit exige P1/P2/P3; los canvas no
+  expresan valor ni urgencia. Se emite
+  `[NEEDS CLARIFICATION: prioridad no declarada en el canvas]`. Consecuencia asumida:
+  `/speckit-plan` no ordena fases hasta que se cierre esa duda.
 
 ## Fuera de alcance
 
-Estos seis skills son la etapa de ingesta. Falta, y es trabajo posterior:
-
-1. Los seis skills de **mapeo** sección → destino de especificación (las tablas de la
-   Parte 3 del documento fuente).
-2. `7cs-spec-compose` — ensambla los fragmentos y deduplica entre canvases.
-3. `7cs-spec-audit` — métricas de cobertura (C), ambigüedad (A), contaminación técnica (T)
-   y verificabilidad (V).
-4. El **Automation Canvas (7)**, que no tiene plantilla conocida ni aparece en el corpus.
+- El **Automation Canvas (7)**, que no tiene plantilla conocida ni aparece en el corpus.
+- Correr el pipeline de punta a punta contra `docs/canvasv1/`. Los catorce skills están
+  escritos pero **no ejecutados**: hasta que se corran y se comparen las métricas contra un
+  inventario hecho a mano, su calidad es una hipótesis.
 
 ## Advertencia sobre la resolución de entrada
 
 El documento fuente reporta que las imágenes del corpus original son de 5.894×3.621 px, y
 que en ellas el texto chico mide 12–14 px. Los PNG de `docs/canvasv1/` son de 2.563×1.560:
 menos de la mitad en cada eje. La lectura funciona a esa resolución en los tableros
-actuales, pero con poco margen. Si un tablero se llena más, conviene reexportarlo desde
-Miro a mayor resolución antes de extraerlo — o el `unreadable[]` empezará a crecer.
+actuales, pero con poco margen. Si un tablero se llena más, conviene reexportarlo desde Miro
+a mayor resolución — o `unreadable[]` empezará a crecer.

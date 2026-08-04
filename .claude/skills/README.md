@@ -39,12 +39,16 @@ Instrucciones en imperativo, dirigidas a Claude.
 
 ## Qué hay acá
 
-- `7cs-*-extract/` — los seis skills de extracción de tableros 7Cs. Su índice y sus
-  decisiones de diseño están en [`7cs-README.md`](7cs-README.md).
-- `_shared/` — contrato común de los anteriores. No tiene `SKILL.md`, así que no se
-  descubre como skill.
-- `speckit-*/` — los diez skills que instaló `specify init`. No editar a mano: los
-  regenera `specify` al actualizar.
+- `7cs-*-extract/` (6) — leen un tablero 7Cs y emiten su COM.
+- `7cs-*-map/` (6) — convierten un COM en un fragmento de especificación.
+- `7cs-spec-compose/` y `7cs-spec-audit/` — cierre del pipeline: prompts y métricas.
+- `_shared/` — los dos contratos comunes (`extraccion-com.md` y `mapeo-spec.md`). No tiene
+  `SKILL.md`, así que no se descubre como skill.
+- `speckit-*/` (10) — los que instaló `specify init`. No editar a mano: los regenera
+  `specify` al actualizar.
+
+El índice del pipeline 7Cs, su orden de ejecución y sus decisiones de diseño están en
+[`7cs-README.md`](7cs-README.md).
 
 ## Nota
 
