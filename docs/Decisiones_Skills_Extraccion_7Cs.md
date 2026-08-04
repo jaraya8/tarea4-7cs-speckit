@@ -3,7 +3,7 @@
 **Proyecto:** 7ctospect · Taller de Software
 **Fecha:** 3 de agosto de 2026
 **Alcance de este documento:** registrar las decisiones tomadas al construir los seis
-skills de `Skills/`, con su justificación y sus consecuencias. No repite el contenido de
+skills de `.claude/skills/`, con su justificación y sus consecuencias. No repite el contenido de
 los skills: registra *por qué* son como son, que es lo que no se puede reconstruir
 leyéndolos.
 
@@ -57,7 +57,7 @@ rehacer nada: el COM es el mismo objeto en ambas descomposiciones.
 ## 3. Extensiones al esquema COM de la Fig. 3
 
 Se agregaron tres campos al esquema original. Todos quedan marcados como extensión en
-`Skills/_shared/extraccion-com.md`.
+`.claude/skills/_shared/extraccion-com.md`.
 
 | Campo | Por qué |
 |---|---|
@@ -232,10 +232,10 @@ ejercitar; el corpus del PDF sí los trae (`Público general`).
 
 ## 11. Estado
 
-Construido: los seis skills, el contrato común y el índice, en `Skills/`.
+Construido: los seis skills, el contrato común y el índice, en `.claude/skills/`, que es la
+ruta de descubrimiento de Claude Code. Se activan solos.
 
 Pendiente inmediato:
 
-- Exponer `Skills/` en `.claude/skills/` (copia o symlink) para que Claude Code los active.
 - Correr los seis contra `docs/canvasv1/` y emitir los COM reales — única forma de saber si
   los vocabularios y las geometrías aguantan en la práctica.

@@ -37,7 +37,16 @@ Instrucciones en imperativo, dirigidas a Claude.
   el cuerpo, para que se cargue bajo demanda.
 - Este README **no** es un skill (no se llama `SKILL.md`), así que no se descubre.
 
+## Qué hay acá
+
+- `7cs-*-extract/` — los seis skills de extracción de tableros 7Cs. Su índice y sus
+  decisiones de diseño están en [`7cs-README.md`](7cs-README.md).
+- `_shared/` — contrato común de los anteriores. No tiene `SKILL.md`, así que no se
+  descubre como skill.
+- `speckit-*/` — los diez skills que instaló `specify init`. No editar a mano: los
+  regenera `specify` al actualizar.
+
 ## Nota
 
-El directorio `Skills/` en la raíz del proyecto **no** es una ruta de descubrimiento de
-Claude Code. Los skills tienen que vivir en `.claude/skills/` para que se carguen.
+`.claude/skills/` es la única ruta de descubrimiento de Claude Code en este proyecto. Un
+directorio sin `SKILL.md` dentro se ignora, y este README tampoco se descubre.

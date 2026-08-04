@@ -24,15 +24,18 @@ de secciones, la geometría del tablero y sus errores de lectura característico
 
 ## Activación en Claude Code
 
-Estos archivos están en `Skills/` como fuente versionable. Para que Claude Code los cargue
-hay que exponerlos en `.claude/skills/` (copia o symlink de cada carpeta). Mientras no lo
-estén, se pueden usar leyendo el `SKILL.md` correspondiente y siguiéndolo.
+Viven en `.claude/skills/`, que es la ruta de descubrimiento: Claude Code los carga solos y
+se invocan con `/7cs-<canvas>-extract`. Conviven acá con los diez skills `speckit-*` que
+instaló `specify init`.
+
+`_shared/` no tiene `SKILL.md`, así que no se descubre como skill: es material que cada
+`SKILL.md` referencia por ruta relativa.
 
 ## Procedencia
 
 - **Plantilla:** 7Cs v1.1 June 2026, Apheleia SE / upstream-se · DCC Universidad de Chile,
   CC BY-SA 4.0. El vocabulario de secciones se transcribió de los rótulos impresos en los
-  tableros de [`docs/canvasv1/`](../docs/canvasv1/), que son esa plantilla.
+  tableros de [`docs/canvasv1/`](../../docs/canvasv1/), que son esa plantilla.
 - **Método:** *De canvas 7Cs a especificaciones ejecutables con Spec Kit* (DCC, Diploma de
   Postítulo en Ingeniería de Software) — esquema del COM (Fig. 3), regla de oro del paso 3
   y contrato de skill del paso 5.1.
