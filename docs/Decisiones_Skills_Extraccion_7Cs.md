@@ -52,6 +52,36 @@ una precondición verificable de cada skill.
 **Consecuencia.** La capa de mapeo del PDF sigue siendo válida y se monta encima sin
 rehacer nada: el COM es el mismo objeto en ambas descomposiciones.
 
+### Revisión posterior — se recuperó el ingest, pero solo para rutear
+
+La decisión de arriba **se mantiene** en lo que decidía, y se corrigió en lo que asumía.
+
+**Qué cambió.** La premisa era *"la entrada acordada es una imagen por tablero, no una
+entrega multipágina"*. Eso vale para `docs/canvasv1/`, pero no para el corpus real del
+curso, que son PDF de 7 a 11 páginas con tableros mezclados con nóminas y diagramas C4.
+Frente a un PDF así, ningún skill sabía en qué página estaba su tablero: el guardrail del
+título detectaba la página equivocada, pero nadie buscaba la correcta.
+
+**Qué se hizo.** Se creó `7cs-canvas-ingest`, que escanea el PDF una vez y emite
+`com/{delivery_id}.indice.json` con `página → canvas`, las páginas fuera de alcance y el
+`functional_count`. Los seis `extract` lo consultan en un paso 0 nuevo del contrato común.
+Se activa solo cuando el `source` es un PDF; con PNG sueltos nada cambia.
+
+**Qué NO se recuperó, y es lo importante.** El ingest del PDF fuente hacía dos cosas:
+clasificar páginas **y** segmentar secciones para producir todos los COM. Solo se recuperó
+la primera. La segmentación sigue distribuida, porque es ahí donde vive el conocimiento
+específico —la geometría de cada tablero y su error de lectura característico— y donde un
+punto central sí habría sido frágil.
+
+Dicho de otro modo: **se centralizó el ruteo, no la lectura.** El argumento original contra
+el ingest completo sigue en pie; lo que no resistió fue extenderlo a la clasificación de
+páginas.
+
+**Mitigación del punto de falla que esto reintroduce.** El índice puede equivocarse. Por eso
+el paso 1 de cada `extract` —verificar el título— **no se eliminó**: se ejecuta igual aunque
+la página venga del índice. Si índice y título discrepan, manda el título. El índice
+propone, el skill confirma.
+
 ---
 
 ## 3. Extensiones al esquema COM de la Fig. 3
@@ -262,8 +292,11 @@ que se detiene a uno que decide sin evidencia.
 
 ## 12. Estado
 
-Construido: los catorce skills, los dos contratos comunes y el índice, en `.claude/skills/`,
+Construido: los quince skills, los dos contratos comunes y el índice, en `.claude/skills/`,
 que es la ruta de descubrimiento de Claude Code. Se activan solos.
+
+El manual de operación —orden, verificaciones entre etapas, qué hacer cuando falla— está en
+[`Guia_Ejecucion_Pipeline_7Cs.md`](Guia_Ejecucion_Pipeline_7Cs.md).
 
 **Ninguno se ha ejecutado todavía.** Hasta que se corran, su calidad es una hipótesis.
 

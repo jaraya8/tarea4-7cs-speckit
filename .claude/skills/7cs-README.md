@@ -1,6 +1,6 @@
 # Pipeline 7Cs → Spec Kit
 
-Catorce skills que convierten los tableros del framework 7Cs en los prompts que alimentan
+Quince skills que convierten los tableros del framework 7Cs en los prompts que alimentan
 Spec Kit, con una traza por post-it y una duda por cada vacío del tablero.
 
 La tesis del método: **la conversión canvas → especificación no es interpretación libre, es
@@ -11,14 +11,30 @@ una tabla.** Un canvas, una vista, un skill, un destino.
 > [`docs/Guia_Ejecucion_Pipeline_7Cs.md`](../../docs/Guia_Ejecucion_Pipeline_7Cs.md).
 
 ```
-imágenes ──▶ [ 6 × extract ] ──▶ COM ──▶ [ 6 × map ] ──▶ fragmentos ──▶ [ compose ] ──▶ prompts
-   │                                                                                       │
-   └── docs/canvasv1/                                                        [ audit ] ◀───┘
-                                                                                 │
-                                                                    C · A · T · V + veredicto
+PDF ──▶ [ ingest ] ──▶ índice ─┐
+                               ├──▶ [ 6 × extract ] ──▶ COM ──▶ [ 6 × map ] ──▶ fragmentos
+PNG sueltos ───────────────────┘                                                     │
+                                                                                     ▼
+                       C · A · T · V ◀── [ audit ] ◀── prompts ◀── [ compose ] ◀──────┘
 ```
 
+`ingest` solo hace falta cuando la entrada es un PDF con varios tableros. Con PNG sueltos
+—el caso de `docs/canvasv1/`— se entra directo a `extract`.
+
 ---
+
+## Etapa 0 · Ruteo (1 skill, condicional)
+
+[`7cs-canvas-ingest`](7cs-canvas-ingest/SKILL.md) escanea un PDF de entrega y emite el
+índice `página → canvas`, marcando las páginas fuera de alcance —nóminas, diagramas C4,
+hojas en blanco— y contando cuántos `Functional Canvas` trae.
+
+**Rutea, no lee.** Solo mira el título de cada página; el contenido es trabajo exclusivo de
+la etapa A. Se corre **una vez**, antes de extraer, y su índice es un artefacto revisable:
+es el punto más barato de la corrida para detectar que faltan tableros o que el PDF no es el
+que creías.
+
+Se salta si la entrada son PNG sueltos.
 
 ## Etapa A · Extracción (6 skills)
 
@@ -116,10 +132,12 @@ Conviven acá con los diez skills `speckit-*` que instaló `specify init`.
 
 ## Decisiones de diseño que conviene conocer
 
-- **Ingesta distribuida, no centralizada.** El documento fuente propone un
-  `7cs-canvas-ingest` único que clasifica y segmenta todas las páginas. Acá se distribuyó en
-  seis skills, uno por canvas, porque la entrada es una imagen por tablero: si ya se sabe qué
-  canvas se procesa, un clasificador central no aporta y sí agrega un punto de falla.
+- **Se centraliza el ruteo, no la lectura.** El documento fuente propone un
+  `7cs-canvas-ingest` único que clasifica **y segmenta** todas las páginas. Acá la
+  segmentación quedó distribuida en los seis `extract` —cada uno conoce la geometría de su
+  tablero y sus errores de lectura característicos—, y solo la clasificación de páginas es
+  central, porque escanear el mismo PDF seis veces no aporta y deja la decisión de "qué
+  página es cuál" sin registro compartido.
 - **El color no se registra.** No es semántico en este corpus y no hay convención declarada.
 - **Identificadores por sección.** `{delivery_id}-{ABREV}-{nn}`, estable si se agrega un
   post-it en medio del tablero.
@@ -134,7 +152,7 @@ Conviven acá con los diez skills `speckit-*` que instaló `specify init`.
 ## Fuera de alcance
 
 - El **Automation Canvas (7)**, que no tiene plantilla conocida ni aparece en el corpus.
-- Correr el pipeline de punta a punta contra `docs/canvasv1/`. Los catorce skills están
+- Correr el pipeline de punta a punta contra `docs/canvasv1/`. Los quince skills están
   escritos pero **no ejecutados**: hasta que se corran y se comparen las métricas contra un
   inventario hecho a mano, su calidad es una hipótesis.
 

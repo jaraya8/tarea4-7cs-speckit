@@ -127,8 +127,30 @@ infiere: se deja `parent: null` y se registra una nota.
 
 ## 5. Procedimiento
 
+0. **Resolver la página.** Según la forma de `source`:
+
+   | `source` | Qué hacer |
+   |---|---|
+   | Un PNG | Usar esa imagen. No hace falta índice |
+   | Un PDF con `#p<n>` | Usar esa página |
+   | Un PDF **sin** `#p<n>` | Leer `com/{delivery_id}.indice.json` y tomar la página cuyo `canvas` es el de este skill |
+
+   Si `source` es un PDF sin `#p<n>` y **no existe el índice**, detenerse y pedir que se
+   corra `7cs-canvas-ingest` primero. **No escanear el PDF por cuenta propia**: el ruteo
+   está centralizado a propósito, para que la clasificación de páginas sea un artefacto
+   único, revisable y compartido por los seis skills.
+
+   Si el índice no registra ninguna página con el canvas de este skill, detenerse y
+   reportarlo: la entrega no trae ese tablero. Es un hallazgo, no un error del skill.
+
+   *(extensión: el documento fuente no contempla este paso.)*
+
 1. **Verificar el tipo de canvas.** Leer el título en la esquina superior izquierda. Si
    no corresponde al canvas de este skill, **detenerse** y reportarlo. No procesar.
+
+   Esta verificación se hace **siempre**, incluso cuando la página vino del índice. El
+   índice rutea; el skill confirma. Si el índice dijo una cosa y el título dice otra, manda
+   el título y hay que reindexar.
 2. **Leer la cabecera** (System · Organization · Canvas · Version · Date). Los vacíos van
    como `null` y agregan una nota de procedencia: la cabecera vacía es un dato, no un
    descuido a completar.
@@ -191,8 +213,11 @@ Si falla 1 o 4, no se emite el archivo: se reporta el problema.
 
 ## 8. Alcance
 
-Estos seis skills cubren la **etapa de ingesta**. No están acá, y son trabajo posterior:
+Estos seis skills cubren la **lectura de un tablero**. Alrededor de ellos:
 
-- los seis skills de **mapeo** sección → destino de especificación,
-- `7cs-spec-compose` (composición del prompt) y `7cs-spec-audit` (métricas C, A, T, V),
-- el **Automation Canvas (7)**, que no existe en el corpus ni tiene plantilla conocida.
+- **Antes**, y solo si la entrada es un PDF con varios tableros: `7cs-canvas-ingest`, que
+  emite el índice `página → canvas` que el paso 0 consume.
+- **Después**, los seis skills de **mapeo** sección → destino de especificación, más
+  `7cs-spec-compose` (composición del prompt) y `7cs-spec-audit` (métricas C, A, T, V).
+- **Fuera de todo**, el **Automation Canvas (7)**, que no existe en el corpus ni tiene
+  plantilla conocida.

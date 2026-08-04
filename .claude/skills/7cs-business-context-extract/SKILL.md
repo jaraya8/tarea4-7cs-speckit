@@ -18,7 +18,8 @@ Si el título es otro, detente y reporta. No proceses.
 
 ## Entradas
 
-- `source` — ruta a un PNG, o a un PDF con `#p<n>`.
+- `source` — ruta a un PNG, o a un PDF. Si es un PDF sin `#p<n>`, la página se resuelve
+  desde `com/{delivery_id}.indice.json`; ver el paso 0 del contrato común.
 - `delivery_id` — opcional, por omisión `D1`.
 
 ## Vocabulario cerrado — 10 secciones

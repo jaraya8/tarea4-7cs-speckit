@@ -18,7 +18,10 @@ Si el título es otro, detente y reporta. No proceses.
 
 ## Entradas
 
-- `source` — ruta a un PNG, o a un PDF con `#p<n>`.
+- `source` — ruta a un PNG, o a un PDF. Si es un PDF sin `#p<n>`, las páginas se resuelven
+  desde `com/{delivery_id}.indice.json`; ver el paso 0 del contrato común. Este es el único
+  canvas donde el índice puede devolver **varias** páginas: son `functional_count`, y se
+  procesan una por invocación.
 - `delivery_id` — opcional, por omisión `D1`.
 - `instance` — opcional. Tag corto del bundle que describe este canvas.
 
@@ -33,10 +36,12 @@ varias páginas de Functional, itera: una corrida y un COM por página.
 En este orden, la primera que resuelva:
 
 1. El parámetro `instance`, si viene dado.
-2. El campo `Canvas` de la cabecera del tablero, si está lleno.
-3. El bundle nombrado en la sección `Bundles & components`, si hay uno solo que sea
+2. El campo `instance` que trae el índice para esta página, si `7cs-canvas-ingest` lo pudo
+   leer.
+3. El campo `Canvas` de la cabecera del tablero, si está lleno.
+4. El bundle nombrado en la sección `Bundles & components`, si hay uno solo que sea
    claramente el sujeto del canvas.
-4. Si ninguna resuelve: usa `p<n>` (el número de página o un correlativo), y **registra
+5. Si ninguna resuelve: usa `p<n>` (el número de página o un correlativo), y **registra
    una nota** de que la instancia no está declarada en el tablero.
 
 Nunca inventes un nombre de bundle descriptivo. El tag va normalizado a minúsculas y

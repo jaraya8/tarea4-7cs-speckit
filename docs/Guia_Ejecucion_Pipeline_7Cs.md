@@ -1,6 +1,6 @@
 # Guía de ejecución — Pipeline 7Cs → Spec Kit
 
-**Qué es este documento:** el manual de operación de la suite de catorce skills. Explica
+**Qué es este documento:** el manual de operación de la suite de quince skills. Explica
 qué se corre, en qué orden, con qué entradas, qué produce cada paso y qué hacer cuando algo
 falla.
 
@@ -9,7 +9,7 @@ falla.
 las decisiones de diseño —eso es
 [`Decisiones_Skills_Extraccion_7Cs.md`](Decisiones_Skills_Extraccion_7Cs.md).
 
-> **Advertencia de honestidad.** Al momento de escribir esta guía, **ninguno de los catorce
+> **Advertencia de honestidad.** Al momento de escribir esta guía, **ninguno de los quince
 > skills se ha ejecutado todavía**. Lo que sigue es el procedimiento prescrito por su
 > diseño, no un registro de corridas reales. Espera fricción en la primera pasada, y
 > corrige los skills —no esta guía— cuando la encuentres.
@@ -19,9 +19,18 @@ las decisiones de diseño —eso es
 ## 1. El flujo en una imagen
 
 ```
-  docs/canvasv1/*.png            6 imágenes de tablero
+  docs/entrega.pdf               un PDF con varios tableros
          │
          ▼
+  ┌──────────────────┐
+  │ ETAPA 0          │   7cs-canvas-ingest      ← solo si la entrada es un PDF
+  │ RUTEO            │   lee títulos, no post-its
+  └──────────────────┘
+         │  com/D1.indice.json                 ← página → canvas + fuera de alcance
+         │
+  docs/canvasv1/*.png  ─────────┐   (con PNG sueltos se entra acá, sin índice)
+         │                      │
+         ▼                      ▼
   ┌──────────────────┐
   │ ETAPA A          │   6 × 7cs-{canvas}-extract
   │ EXTRACCIÓN       │   copian, no interpretan
@@ -52,9 +61,20 @@ las decisiones de diseño —eso es
 ```
 
 **La idea que sostiene todo:** cada etapa tiene una entrada única y declarada, y ninguna
-vuelve a mirar la anterior. Extracción mira la imagen; mapeo mira solo el COM; compose mira
-solo los fragmentos. Así un error se localiza en una etapa en vez de propagarse sin dejar
-rastro.
+vuelve a mirar la anterior. Ruteo mira solo títulos; extracción mira la imagen; mapeo mira
+solo el COM; compose mira solo los fragmentos. Así un error se localiza en una etapa en vez
+de propagarse sin dejar rastro.
+
+### ¿Necesito la Etapa 0?
+
+| Tu entrada | Etapa 0 |
+|---|---|
+| Un PNG por tablero, como `docs/canvasv1/` | **No.** Los `extract` van directo |
+| Un PDF y sabes en qué página está cada tablero | Opcional. Puedes pasar `archivo.pdf#p3` |
+| Un PDF y **no** sabes qué hay en cada página | **Sí, obligatoria** |
+
+Sin índice y sin `#p<n>`, un `extract` con `source` de PDF se detiene y te pide correr el
+ingest. No escanea el PDF por su cuenta: eso es deliberado.
 
 ---
 
@@ -105,10 +125,43 @@ git switch -c entrega-d1
 
 ---
 
-## 3. Etapa A · Extracción
+## 3. Etapa 0 · Ruteo del PDF
+
+Una sola invocación, y solo si la entrada es un PDF con varios tableros.
+
+```
+/7cs-canvas-ingest   docs/entrega.pdf   D1
+```
+
+**Produce:** `com/D1.indice.json` — una entrada por página, con su `canvas` o su
+`out_of_scope`, más `functional_count`.
+
+### Qué revisar, y por qué acá
+
+Este es **el punto más barato de toda la corrida** para descubrir un problema. Un índice
+malo cuesta un escaneo; descubrir lo mismo después de seis extracciones cuesta seis.
+
+1. **`functional_count`** es cuántas veces vas a correr `/7cs-functional-extract`. Anótalo.
+2. **`missing_canvases` vacío.** Si falta un canvas único, la entrega está incompleta y
+   partes del pipeline no van a poder derivar nada. Mejor saberlo ahora.
+3. **Las páginas `out_of_scope` tienen sentido.** Una nómina o un diagrama C4 descartados
+   están bien. Un tablero que esperabas y aparece como fuera de alcance significa que su
+   título no calzó: revísalo antes de seguir.
+4. **Ningún canvas único aparece dos veces.** Si pasa, puede ser una corrección que
+   reemplaza a otra o dos sistemas mezclados. El skill no elige: lo decides tú.
+
+El ingest **solo lee títulos**. No abre post-its, no segmenta secciones. Si necesitas saber
+qué dice un tablero, eso es la Etapa A.
+
+---
+
+## 4. Etapa A · Extracción
 
 Seis invocaciones **independientes**. No hay orden obligatorio entre ellas y se pueden
 correr en cualquier secuencia.
+
+Si corriste la Etapa 0, no hace falta pasar rutas: cada skill resuelve su página desde el
+índice. Basta el `delivery_id`.
 
 | # | Skill | Entrada |
 |---|---|---|
@@ -149,7 +202,7 @@ o faltan tableros. **Esa diferencia la detecta la Etapa B**, no la A.
 
 ---
 
-## 4. Etapa B · Mapeo
+## 5. Etapa B · Mapeo
 
 Aquí sí hay una dependencia dura.
 
@@ -190,7 +243,7 @@ Los otros cuatro son independientes entre sí.
 
 ---
 
-## 5. Etapa C · Cierre
+## 6. Etapa C · Cierre
 
 ### `/7cs-spec-compose`
 
@@ -232,7 +285,7 @@ preguntas que hay que hacerle al cliente antes de escribir una línea de código
 
 ---
 
-## 6. Etapa D · Spec Kit
+## 7. Etapa D · Spec Kit
 
 Ahora sí se pegan los prompts. **El orden importa.**
 
@@ -263,13 +316,14 @@ expresan valor ni urgencia. Ciérrala con el cliente en el paso 3.
 
 ---
 
-## 7. Mapa de artefactos
+## 8. Mapa de artefactos
 
 Quién produce qué, y quién lo consume. Útil cuando algo no calza y hay que rastrear el
 origen.
 
 | Artefacto | Lo produce | Lo consume |
 |---|---|---|
+| `com/D1.indice.json` | **`canvas-ingest`** | los seis `extract` |
 | `com/D1.{canvas}.com.json` | `{canvas}-extract` | `{canvas}-map` · `spec-audit` |
 | `spec/D1.{canvas}.fragment.md` | `{canvas}-map` | `spec-compose` |
 | `spec/D1.{canvas}.traces.tsv` | `{canvas}-map` | `spec-compose` |
@@ -279,16 +333,25 @@ origen.
 | `spec/D1.dudas.md` | `spec-compose` | `/speckit-clarify` |
 | `spec/D1.auditoria.md` | `spec-audit` | Una persona |
 
-**Los dos únicos cruces entre skills** son `bundles.tsv` (del structural al functional y al
-deployment) y el agregado que hace compose. Todo lo demás está aislado a propósito: una
-lectura errónea del Structural no puede corromper los requisitos funcionales.
+**Los tres únicos cruces entre skills** son `indice.json` (del ingest a los seis extract),
+`bundles.tsv` (del structural al functional y al deployment) y el agregado que hace compose.
+Todo lo demás está aislado a propósito: una lectura errónea del Structural no puede
+corromper los requisitos funcionales.
+
+Nota sobre el índice: es un cruce de **ruteo**, no de contenido. Le dice a cada `extract`
+dónde mirar, no qué va a encontrar. Y el `extract` igual verifica el título por su cuenta:
+si el índice se equivocó, manda el título y hay que reindexar.
 
 ---
 
-## 8. Cuando algo falla
+## 9. Cuando algo falla
 
 | Síntoma | Causa probable | Qué hacer |
 |---|---|---|
+| Un `extract` pide el índice | `source` es un PDF sin `#p<n>` y no hay índice | Corre `/7cs-canvas-ingest` primero, o pasa la página a mano |
+| Un `extract` dice que su canvas no está en el índice | La entrega no trae ese tablero | Es un hallazgo, no un fallo. Revisa el `out_of_scope` del índice: quizá el título no calzó |
+| El índice marca fuera de alcance un tablero que sí existe | Título con variación no prevista | Mira el `title_read` del índice. Si es una variante legítima de la plantilla, agrégala al vocabulario del ingest |
+| Un canvas único aparece dos veces en el índice | Corrección superpuesta, o dos sistemas en un PDF | Decisión humana. El skill no elige por diseño |
 | Un `extract` se detiene al arrancar | El título del tablero no corresponde al skill | Verifica que la imagen sea la que crees. No fuerces el skill |
 | `unreadable[]` con entradas | Resolución insuficiente | Recorta la `bbox` y verifica a mano. Si se repite, reexporta desde Miro a mayor resolución |
 | Una sección conocida aparece vacía | Error de geometría, no del tablero | Revisa el `SKILL.md` del canvas: cada uno documenta su error de lectura más probable |
@@ -310,15 +373,21 @@ resultado cambió.
 
 ---
 
-## 9. Corrida completa, condensada
+## 10. Corrida completa, condensada
 
 ```
+# Etapa 0 — ruteo   (SOLO si la entrada es un PDF; con PNG sueltos, saltar)
+/7cs-canvas-ingest                   docs/entrega.pdf                 D1
+
+#   ✋ verifica: functional_count · missing_canvases vacío · out_of_scope con sentido
+
 # Etapa A — extracción (orden libre; structural primero conviene)
+#   Con índice basta el delivery_id; con PNG sueltos se pasa la ruta.
 /7cs-structural-extract              docs/canvasv1/structural.png     D1
 /7cs-business-context-extract        docs/canvasv1/business.png       D1
 /7cs-architectural-context-extract   docs/canvasv1/architectural.png  D1
 /7cs-system-context-extract          docs/canvasv1/system.png         D1
-/7cs-functional-extract              docs/canvasv1/Functional.png     D1   ← ×N bundles
+/7cs-functional-extract              docs/canvasv1/Functional.png     D1   ← ×functional_count
 /7cs-deployment-extract              docs/canvasv1/deployment.png     D1
 
 #   ✋ verifica: conteo por sección · unreadable vacío · empty_sections con sentido
@@ -351,7 +420,7 @@ resultado cambió.
 
 ---
 
-## 10. Lo que este pipeline no hace
+## 11. Lo que este pipeline no hace
 
 Conviene tenerlo presente para no pedirle lo que no puede dar.
 

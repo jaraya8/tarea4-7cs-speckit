@@ -39,6 +39,7 @@ Instrucciones en imperativo, dirigidas a Claude.
 
 ## Qué hay acá
 
+- `7cs-canvas-ingest/` — indexa un PDF con varios tableros. Solo si la entrada es un PDF.
 - `7cs-*-extract/` (6) — leen un tablero 7Cs y emiten su COM.
 - `7cs-*-map/` (6) — convierten un COM en un fragmento de especificación.
 - `7cs-spec-compose/` y `7cs-spec-audit/` — cierre del pipeline: prompts y métricas.
