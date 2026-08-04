@@ -131,5 +131,10 @@ justificar la fusión con ambos post-its, no fusiones.
 
 ## Salida
 
-`spec/{delivery_id}/prompt-constitution.md`, `prompt-specify.md`, `prompt-plan.md`,
-`anexo-trazas.tsv` y `dudas.md`.
+En `spec/`, con el mismo prefijo plano `{delivery_id}.` que usan los fragmentos:
+
+- `spec/{delivery_id}.prompt-constitution.md`
+- `spec/{delivery_id}.prompt-specify.md`
+- `spec/{delivery_id}.prompt-plan.md`
+- `spec/{delivery_id}.anexo-trazas.tsv`
+- `spec/{delivery_id}.dudas.md`

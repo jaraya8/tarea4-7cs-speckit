@@ -6,6 +6,10 @@ Spec Kit, con una traza por post-it y una duda por cada vacío del tablero.
 La tesis del método: **la conversión canvas → especificación no es interpretación libre, es
 una tabla.** Un canvas, una vista, un skill, un destino.
 
+> **¿Vas a correrlo?** Este archivo es la referencia de qué hace cada skill. El manual de
+> operación —orden, verificaciones entre etapas, qué hacer cuando falla— es
+> [`docs/Guia_Ejecucion_Pipeline_7Cs.md`](../../docs/Guia_Ejecucion_Pipeline_7Cs.md).
+
 ```
 imágenes ──▶ [ 6 × extract ] ──▶ COM ──▶ [ 6 × map ] ──▶ fragmentos ──▶ [ compose ] ──▶ prompts
    │                                                                                       │

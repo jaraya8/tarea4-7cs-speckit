@@ -11,7 +11,7 @@ condición de bloqueo.
 
 ## Activación
 
-Existe `spec/{delivery_id}/anexo-trazas.tsv` y los prompts compuestos. Se ejecuta **al
+Existe `spec/{delivery_id}.anexo-trazas.tsv` y los prompts compuestos. Se ejecuta **al
 cierre**, y también alimenta `/speckit-clarify` y `/speckit-analyze`.
 
 ## Entradas
@@ -129,7 +129,7 @@ prompt**. Registra el caso: es la única forma de que las tablas mejoren.
 
 ## Salida
 
-`spec/{delivery_id}/auditoria.md` con: la tabla de métricas por canvas (post-its, trazas,
+`spec/{delivery_id}.auditoria.md` con: la tabla de métricas por canvas (post-its, trazas,
 dudas), los cuatro indicadores agregados, el veredicto (`VÁLIDA` / `INVÁLIDA` con la
 causa), los hallazgos estructurales y las ausencias esperables.
 
