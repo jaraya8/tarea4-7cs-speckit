@@ -166,9 +166,15 @@ infiere: se deja `parent: null` y se registra una nota.
 
 ### Salida
 
-Escribir `com/{delivery_id}.{canvas}[.{instance}].com.json` junto al archivo de origen, e
-informar en el chat un resumen de una línea por sección: nombre, número de post-its, y el
-total de secciones vacías, ilegibles y notas.
+Escribir `com/{delivery_id}.{canvas}[.{instance}].com.json`, e informar en el chat un
+resumen de una línea por sección: nombre, número de post-its, y el total de secciones
+vacías, ilegibles y notas.
+
+**La ruta es relativa a la raíz del repositorio, no al directorio del archivo de origen.**
+Todos los COM de todas las entregas conviven en un único `com/`, distinguidos por su
+`delivery_id`. Una entrega puede mezclar orígenes —unos PNG sueltos y un PDF— y los
+consumidores aguas abajo tienen que encontrarlos en un solo lugar. El origen no se pierde:
+queda en el campo `source` de cada COM.
 
 ---
 

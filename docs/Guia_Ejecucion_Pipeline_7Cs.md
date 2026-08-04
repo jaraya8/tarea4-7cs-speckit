@@ -89,6 +89,47 @@ ingest. No escanea el PDF por su cuenta: eso es deliberado.
 | Imágenes de tablero | 6 PNG legibles | `ls docs/canvasv1/` |
 | Directorios de salida | `com/` y `spec/` | Los crean los skills; no hace falta prepararlos |
 
+### Dónde quedan los archivos generados
+
+Ningún directorio hay que crearlo: lo crea el skill que escribe en él. **Todas las rutas
+son relativas a la raíz del repositorio**, nunca al directorio de la imagen de origen.
+
+```
+7ctospect/
+├── com/                       ← etapas 0 y A
+│   ├── D1.indice.json                    ingest (solo si la entrada es un PDF)
+│   ├── D1.business_context.com.json      un COM por tablero
+│   ├── D1.functional.etl.com.json        uno por bundle
+│   └── …
+│
+├── spec/                      ← etapas B y C
+│   ├── D1.{canvas}.fragment.md           fragmento por canvas
+│   ├── D1.{canvas}.traces.tsv            trazas por canvas
+│   ├── D1.bundles.tsv                    censo, lo emite structural-map
+│   ├── D1.prompt-constitution.md   ┐
+│   ├── D1.prompt-specify.md        ├─    lo que se pega en Spec Kit
+│   ├── D1.prompt-plan.md           ┘
+│   ├── D1.dudas.md                       insumo de /speckit-clarify
+│   ├── D1.anexo-trazas.tsv               una fila por post-it de la entrega
+│   └── D1.auditoria.md                   veredicto C · A · T · V
+│
+└── specs/                     ← etapa D, lo escribe Spec Kit
+    └── 001-nombre-feature/
+        ├── spec.md
+        ├── plan.md
+        └── tasks.md
+```
+
+> **`spec/` y `specs/` no son lo mismo.** Se diferencian en una letra y son hermanos en la
+> raíz. `spec/` es de este pipeline; `specs/` lo crea Spec Kit. Ningún skill de la suite
+> escribe en `specs/`.
+
+**Todo esto se versiona a propósito.** Los COM y los fragmentos son la evidencia: es lo que
+permite reejecutar los skills sobre la misma entrada y comparar salidas carácter a carácter.
+Un pipeline cuya salida no se conserva no es auditable.
+
+Varias entregas conviven en los mismos directorios, separadas por su `delivery_id`.
+
 ### El `delivery_id`
 
 Identifica una **entrega**: un juego completo de tableros de un mismo sistema, en un mismo

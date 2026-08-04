@@ -265,6 +265,14 @@ Escribir `spec/{delivery_id}.{canvas}[.{instance}].fragment.md` y
 `spec/{delivery_id}.{canvas}[.{instance}].traces.tsv`, e informar en el chat: post-its
 leídos, trazas emitidas, artefactos por tipo y número de dudas.
 
+**Las rutas son relativas a la raíz del repositorio.** Vale para los ocho skills de esta
+capa, incluidos `spec-compose` y `spec-audit`.
+
+> **No confundir `spec/` con `specs/`.** `spec/` es de este pipeline: fragmentos, trazas,
+> prompts y auditoría. `specs/NNN-feature/` lo crea Spec Kit y contiene `spec.md`,
+> `plan.md` y `tasks.md`. Ningún skill de esta suite escribe en `specs/`: ahí escribe
+> Spec Kit a partir de los prompts que le pegas.
+
 ---
 
 ## 8. Guardrails
