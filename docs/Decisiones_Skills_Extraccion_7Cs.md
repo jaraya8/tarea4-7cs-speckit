@@ -18,7 +18,14 @@ Se trabajó con cuatro fuentes. Cuando se contradicen, manda la de más arriba.
 | 1 | `docs/canvasv1/*.png` | Los seis tableros reales, plantilla 7Cs v1.1 June 2026 | **Máxima** para rótulos de sección y geometría |
 | 2 | `De_canvas_7Cs_a_especificaciones_ejecutables_con_Spec_Kit.pdf` | Método, esquema COM, contrato de skill, reglas, métricas | Máxima para el método |
 | 3 | `Tarea3_7Cs_Propuesta_Corregida.md` (v2.2) | Semántica de contenido por zona, trazabilidad entre tableros | Referencia de contenido, no de estructura |
-| 4 | `Curso_Completo_Arquitectura_de_Software.html` | Teoría del framework, cardinalidad, contexto conceptual | Referencia conceptual |
+| 4 | Apuntes del curso *Arquitectura de Software* (DCC) † | Teoría del framework, cardinalidad, contexto conceptual | Referencia conceptual |
+
+† **No versionado en este repositorio.** Se consultó durante el diseño como
+`Curso_Completo_Arquitectura_de_Software.html`, material del Diploma de Postítulo en
+Ingeniería de Software del DCC. Se removió del repo —y de su historia— antes de publicarlo
+al equipo, por peso y porque es material del curso, no del proyecto. Ninguna decisión de
+esta página depende de poder abrirlo: su aporte fue conceptual y las decisiones que sí
+citan un literal lo toman de las fuentes 1 y 2.
 
 **Decisión.** El vocabulario cerrado de secciones se transcribió de (1), no de (2) ni (4).
 Los apuntes de clase son una transcripción redactada y sus pies de foto no siempre
