@@ -46,8 +46,9 @@ docs/canvasv1/      los seis tableros de ejemplo, en PNG
 docs/               método, decisiones y guía de ejecución
 ```
 
-Las salidas del pipeline —`com/` y `spec/`— **se versionan a propósito**: son la evidencia
-que permite reejecutar los skills sobre la misma entrada y comparar carácter a carácter.
+Las salidas —`pipeline/com/` y `pipeline/spec/`— **se versionan a propósito**: son la
+evidencia que permite reejecutar los skills sobre la misma entrada y comparar carácter a
+carácter. No confundir `pipeline/spec/` con `specs/`, que lo crea Spec Kit.
 
 ## Estado
 

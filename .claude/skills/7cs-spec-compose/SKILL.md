@@ -11,7 +11,7 @@ de ensamblado y la deduplicación.
 
 ## Activación
 
-Existen los fragmentos de una entrega en `spec/{delivery_id}.*.fragment.md` y hay que
+Existen los fragmentos de una entrega en `pipeline/spec/{delivery_id}.*.fragment.md` y hay que
 producir los prompts.
 
 **Requisito de completitud:** deben estar los seis canvas, con N fragmentos de `functional`
@@ -20,8 +20,8 @@ compuesto a partir de fragmentos incompletos parece completo y no lo es.
 
 ## Entradas
 
-- Todos los `spec/{delivery_id}.*.fragment.md` y sus `.traces.tsv`.
-- `spec/{delivery_id}.bundles.tsv` — el censo de bundles.
+- Todos los `pipeline/spec/{delivery_id}.*.fragment.md` y sus `.traces.tsv`.
+- `pipeline/spec/{delivery_id}.bundles.tsv` — el censo de bundles.
 
 ## Qué es este skill
 
@@ -131,10 +131,10 @@ justificar la fusión con ambos post-its, no fusiones.
 
 ## Salida
 
-En `spec/`, con el mismo prefijo plano `{delivery_id}.` que usan los fragmentos:
+En `pipeline/spec/`, con el mismo prefijo plano `{delivery_id}.` que usan los fragmentos:
 
-- `spec/{delivery_id}.prompt-constitution.md`
-- `spec/{delivery_id}.prompt-specify.md`
-- `spec/{delivery_id}.prompt-plan.md`
-- `spec/{delivery_id}.anexo-trazas.tsv`
-- `spec/{delivery_id}.dudas.md`
+- `pipeline/spec/{delivery_id}.prompt-constitution.md`
+- `pipeline/spec/{delivery_id}.prompt-specify.md`
+- `pipeline/spec/{delivery_id}.prompt-plan.md`
+- `pipeline/spec/{delivery_id}.anexo-trazas.tsv`
+- `pipeline/spec/{delivery_id}.dudas.md`

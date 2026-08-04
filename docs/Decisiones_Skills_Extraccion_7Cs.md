@@ -70,7 +70,7 @@ Frente a un PDF así, ningún skill sabía en qué página estaba su tablero: el
 título detectaba la página equivocada, pero nadie buscaba la correcta.
 
 **Qué se hizo.** Se creó `7cs-canvas-ingest`, que escanea el PDF una vez y emite
-`com/{delivery_id}.indice.json` con `página → canvas`, las páginas fuera de alcance y el
+`pipeline/com/{delivery_id}.indice.json` con `página → canvas`, las páginas fuera de alcance y el
 `functional_count`. Los seis `extract` lo consultan en un paso 0 nuevo del contrato común.
 Se activa solo cuando el `source` es un PDF; con PNG sueltos nada cambia.
 

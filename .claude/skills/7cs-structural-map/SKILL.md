@@ -88,5 +88,5 @@ recalcula.
 
 ## Salida
 
-`spec/{delivery_id}.structural.fragment.md`, su `.traces.tsv`, y
-`spec/{delivery_id}.bundles.tsv` con el censo y los prefijos.
+`pipeline/spec/{delivery_id}.structural.fragment.md`, su `.traces.tsv`, y
+`pipeline/spec/{delivery_id}.bundles.tsv` con el censo y los prefijos.

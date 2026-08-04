@@ -133,7 +133,7 @@ infiere: se deja `parent: null` y se registra una nota.
    |---|---|
    | Un PNG | Usar esa imagen. No hace falta índice |
    | Un PDF con `#p<n>` | Usar esa página |
-   | Un PDF **sin** `#p<n>` | Leer `com/{delivery_id}.indice.json` y tomar la página cuyo `canvas` es el de este skill |
+   | Un PDF **sin** `#p<n>` | Leer `pipeline/com/{delivery_id}.indice.json` y tomar la página cuyo `canvas` es el de este skill |
 
    Si `source` es un PDF sin `#p<n>` y **no existe el índice**, detenerse y pedir que se
    corra `7cs-canvas-ingest` primero. **No escanear el PDF por cuenta propia**: el ruteo
@@ -166,12 +166,12 @@ infiere: se deja `parent: null` y se registra una nota.
 
 ### Salida
 
-Escribir `com/{delivery_id}.{canvas}[.{instance}].com.json`, e informar en el chat un
+Escribir `pipeline/com/{delivery_id}.{canvas}[.{instance}].com.json`, e informar en el chat un
 resumen de una línea por sección: nombre, número de post-its, y el total de secciones
 vacías, ilegibles y notas.
 
 **La ruta es relativa a la raíz del repositorio, no al directorio del archivo de origen.**
-Todos los COM de todas las entregas conviven en un único `com/`, distinguidos por su
+Todos los COM de todas las entregas conviven en un único `pipeline/com/`, distinguidos por su
 `delivery_id`. Una entrega puede mezclar orígenes —unos PNG sueltos y un PDF— y los
 consumidores aguas abajo tienen que encontrarlos en un solo lugar. El origen no se pierde:
 queda en el campo `source` de cada COM.

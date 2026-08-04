@@ -91,4 +91,4 @@ Fuera de ese caso: **un post-it, un requisito.**
 
 ## Salida
 
-`spec/{delivery_id}.functional.{instance}.fragment.md` y su `.traces.tsv`, uno por bundle.
+`pipeline/spec/{delivery_id}.functional.{instance}.fragment.md` y su `.traces.tsv`, uno por bundle.

@@ -19,7 +19,7 @@ Si el título es otro, detente y reporta. No proceses.
 ## Entradas
 
 - `source` — ruta a un PNG, o a un PDF. Si es un PDF sin `#p<n>`, la página se resuelve
-  desde `com/{delivery_id}.indice.json`; ver el paso 0 del contrato común.
+  desde `pipeline/com/{delivery_id}.indice.json`; ver el paso 0 del contrato común.
 - `delivery_id` — opcional, por omisión `D1`.
 
 ## Vocabulario cerrado — 15 secciones
@@ -98,4 +98,4 @@ desbordados hacia la de al lado. Ancla cada post-it a la caja cuyo rótulo tiene
 
 ## Salida
 
-`com/{delivery_id}.deployment.com.json`, con `instance: null`.
+`pipeline/com/{delivery_id}.deployment.com.json`, con `instance: null`.

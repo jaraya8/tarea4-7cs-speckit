@@ -90,4 +90,4 @@ inventa integraciones que nadie pidió.
 
 ## Salida
 
-`spec/{delivery_id}.system_context.fragment.md` y su `.traces.tsv`.
+`pipeline/spec/{delivery_id}.system_context.fragment.md` y su `.traces.tsv`.

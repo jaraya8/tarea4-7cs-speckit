@@ -19,7 +19,7 @@ Si el título es otro, detente y reporta. No proceses.
 ## Entradas
 
 - `source` — ruta a un PNG, o a un PDF. Si es un PDF sin `#p<n>`, las páginas se resuelven
-  desde `com/{delivery_id}.indice.json`; ver el paso 0 del contrato común. Este es el único
+  desde `pipeline/com/{delivery_id}.indice.json`; ver el paso 0 del contrato común. Este es el único
   canvas donde el índice puede devolver **varias** páginas: son `functional_count`, y se
   procesan una por invocación.
 - `delivery_id` — opcional, por omisión `D1`.
@@ -121,4 +121,4 @@ que valida y miente. **Antes de asignar cada post-it, confirma de qué lado de l
 
 ## Salida
 
-`com/{delivery_id}.functional.{instance}.com.json`, con `instance` poblado.
+`pipeline/com/{delivery_id}.functional.{instance}.com.json`, con `instance` poblado.

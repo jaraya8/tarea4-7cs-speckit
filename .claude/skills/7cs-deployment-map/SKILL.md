@@ -75,4 +75,4 @@ persona.
 
 ## Salida
 
-`spec/{delivery_id}.deployment.fragment.md` y su `.traces.tsv`.
+`pipeline/spec/{delivery_id}.deployment.fragment.md` y su `.traces.tsv`.

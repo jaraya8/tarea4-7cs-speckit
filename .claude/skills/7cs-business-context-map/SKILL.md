@@ -74,4 +74,4 @@ Si te descubres emitiendo un `FR-` desde acá, la regla que aplicaste está mal.
 
 ## Salida
 
-`spec/{delivery_id}.business_context.fragment.md` y su `.traces.tsv`.
+`pipeline/spec/{delivery_id}.business_context.fragment.md` y su `.traces.tsv`.

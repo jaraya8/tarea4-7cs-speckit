@@ -72,4 +72,4 @@ cambia de proveedor.
 
 ## Salida
 
-`spec/{delivery_id}.architectural_context.fragment.md` y su `.traces.tsv`.
+`pipeline/spec/{delivery_id}.architectural_context.fragment.md` y su `.traces.tsv`.

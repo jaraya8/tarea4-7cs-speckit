@@ -11,14 +11,14 @@ condición de bloqueo.
 
 ## Activación
 
-Existe `spec/{delivery_id}.anexo-trazas.tsv` y los prompts compuestos. Se ejecuta **al
+Existe `pipeline/spec/{delivery_id}.anexo-trazas.tsv` y los prompts compuestos. Se ejecuta **al
 cierre**, y también alimenta `/speckit-clarify` y `/speckit-analyze`.
 
 ## Entradas
 
 - Todos los COM de la entrega — para el denominador de la cobertura.
 - `anexo-trazas.tsv` y los tres prompts.
-- `spec/{delivery_id}.bundles.tsv`.
+- `pipeline/spec/{delivery_id}.bundles.tsv`.
 
 ## Por qué existe este skill
 
@@ -129,7 +129,7 @@ prompt**. Registra el caso: es la única forma de que las tablas mejoren.
 
 ## Salida
 
-`spec/{delivery_id}.auditoria.md` con: la tabla de métricas por canvas (post-its, trazas,
+`pipeline/spec/{delivery_id}.auditoria.md` con: la tabla de métricas por canvas (post-its, trazas,
 dudas), los cuatro indicadores agregados, el veredicto (`VÁLIDA` / `INVÁLIDA` con la
 causa), los hallazgos estructurales y las ausencias esperables.
 

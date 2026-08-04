@@ -26,7 +26,7 @@ las decisiones de diseño —eso es
   │ ETAPA 0          │   7cs-canvas-ingest      ← solo si la entrada es un PDF
   │ RUTEO            │   lee títulos, no post-its
   └──────────────────┘
-         │  com/D1.indice.json                 ← página → canvas + fuera de alcance
+         │  pipeline/com/D1.indice.json        ← página → canvas + fuera de alcance
          │
   docs/canvasv1/*.png  ─────────┐   (con PNG sueltos se entra acá, sin índice)
          │                      │
@@ -35,21 +35,21 @@ las decisiones de diseño —eso es
   │ ETAPA A          │   6 × 7cs-{canvas}-extract
   │ EXTRACCIÓN       │   copian, no interpretan
   └──────────────────┘
-         │  com/D1.{canvas}.com.json          ← el COM, evidencia citable
+         │  pipeline/com/D1.{canvas}.com.json ← el COM, evidencia citable
          ▼
   ┌──────────────────┐
   │ ETAPA B          │   6 × 7cs-{canvas}-map
   │ MAPEO            │   interpretan, pero solo según tabla
   └──────────────────┘
-         │  spec/D1.{canvas}.fragment.md  +  .traces.tsv
-         │  spec/D1.bundles.tsv                ← censo, lo emite structural-map
+         │  pipeline/spec/D1.{canvas}.fragment.md  +  .traces.tsv
+         │  pipeline/spec/D1.bundles.tsv       ← censo, lo emite structural-map
          ▼
   ┌──────────────────┐
   │ ETAPA C          │   7cs-spec-compose  →  7cs-spec-audit
   │ CIERRE           │   ordenan, deduplican y miden
   └──────────────────┘
-         │  spec/D1.prompt-{constitution,specify,plan}.md
-         │  spec/D1.dudas.md  ·  D1.anexo-trazas.tsv  ·  D1.auditoria.md
+         │  pipeline/spec/D1.prompt-{constitution,specify,plan}.md
+         │  pipeline/spec/D1.dudas.md · D1.anexo-trazas.tsv · D1.auditoria.md
          ▼
   ┌──────────────────┐
   │ ETAPA D          │   /speckit-constitution → specify → clarify → plan → tasks
@@ -87,7 +87,7 @@ ingest. No escanea el PDF por su cuenta: eso es deliberado.
 | Skills cargados | 14 skills `7cs-*` visibles | Escribe `/7cs` y revisa el autocompletado |
 | Spec Kit | v0.15.2 inicializado | `specify version` |
 | Imágenes de tablero | 6 PNG legibles | `ls docs/canvasv1/` |
-| Directorios de salida | `com/` y `spec/` | Los crean los skills; no hace falta prepararlos |
+| Directorios de salida | `pipeline/` | Lo crean los skills; no hace falta prepararlo |
 
 ### Dónde quedan los archivos generados
 
@@ -96,33 +96,35 @@ son relativas a la raíz del repositorio**, nunca al directorio de la imagen de 
 
 ```
 7ctospect/
-├── com/                       ← etapas 0 y A
-│   ├── D1.indice.json                    ingest (solo si la entrada es un PDF)
-│   ├── D1.business_context.com.json      un COM por tablero
-│   ├── D1.functional.etl.com.json        uno por bundle
-│   └── …
+├── pipeline/                  ← TODO lo que produce esta suite
+│   ├── com/                       etapas 0 y A
+│   │   ├── D1.indice.json                ingest (solo si la entrada es un PDF)
+│   │   ├── D1.business_context.com.json  un COM por tablero
+│   │   ├── D1.functional.etl.com.json    uno por bundle
+│   │   └── …
+│   │
+│   └── spec/                      etapas B y C
+│       ├── D1.{canvas}.fragment.md       fragmento por canvas
+│       ├── D1.{canvas}.traces.tsv        trazas por canvas
+│       ├── D1.bundles.tsv                censo, lo emite structural-map
+│       ├── D1.prompt-constitution.md ┐
+│       ├── D1.prompt-specify.md      ├─  lo que se pega en Spec Kit
+│       ├── D1.prompt-plan.md         ┘
+│       ├── D1.dudas.md                   insumo de /speckit-clarify
+│       ├── D1.anexo-trazas.tsv           una fila por post-it de la entrega
+│       └── D1.auditoria.md               veredicto C · A · T · V
 │
-├── spec/                      ← etapas B y C
-│   ├── D1.{canvas}.fragment.md           fragmento por canvas
-│   ├── D1.{canvas}.traces.tsv            trazas por canvas
-│   ├── D1.bundles.tsv                    censo, lo emite structural-map
-│   ├── D1.prompt-constitution.md   ┐
-│   ├── D1.prompt-specify.md        ├─    lo que se pega en Spec Kit
-│   ├── D1.prompt-plan.md           ┘
-│   ├── D1.dudas.md                       insumo de /speckit-clarify
-│   ├── D1.anexo-trazas.tsv               una fila por post-it de la entrega
-│   └── D1.auditoria.md                   veredicto C · A · T · V
-│
-└── specs/                     ← etapa D, lo escribe Spec Kit
+└── specs/                     ← etapa D, lo escribe SPEC KIT, no esta suite
     └── 001-nombre-feature/
         ├── spec.md
         ├── plan.md
         └── tasks.md
 ```
 
-> **`spec/` y `specs/` no son lo mismo.** Se diferencian en una letra y son hermanos en la
-> raíz. `spec/` es de este pipeline; `specs/` lo crea Spec Kit. Ningún skill de la suite
-> escribe en `specs/`.
+> **`pipeline/` es de esta suite; `specs/` es de Spec Kit.** La separación es deliberada:
+> antes ambos colgaban de la raíz como `spec/` y `specs/`, a una letra de distancia. Ningún
+> skill de la suite escribe en `specs/` — ahí escribe Spec Kit a partir de los prompts que
+> le pegas.
 
 **Todo esto se versiona a propósito.** Los COM y los fragmentos son la evidencia: es lo que
 permite reejecutar los skills sobre la misma entrada y comparar salidas carácter a carácter.
@@ -174,7 +176,7 @@ Una sola invocación, y solo si la entrada es un PDF con varios tableros.
 /7cs-canvas-ingest   docs/entrega.pdf   D1
 ```
 
-**Produce:** `com/D1.indice.json` — una entrada por página, con su `canvas` o su
+**Produce:** `pipeline/com/D1.indice.json` — una entrada por página, con su `canvas` o su
 `out_of_scope`, más `functional_count`.
 
 ### Qué revisar, y por qué acá
@@ -213,7 +215,7 @@ Si corriste la Etapa 0, no hace falta pasar rutas: cada skill resuelve su págin
 | 5 | `/7cs-functional-extract` | `docs/canvasv1/Functional.png` — **una vez por bundle** |
 | 6 | `/7cs-deployment-extract` | `docs/canvasv1/deployment.png` |
 
-**Produce:** `com/D1.{canvas}.com.json`, y `com/D1.functional.{instance}.com.json` para
+**Produce:** `pipeline/com/D1.{canvas}.com.json`, y `pipeline/com/D1.functional.{instance}.com.json` para
 cada bundle.
 
 ### Qué revisar antes de seguir
@@ -251,7 +253,7 @@ Aquí sí hay una dependencia dura.
 7cs-structural-map  ──emite el censo y los prefijos──▶  7cs-functional-map
 ```
 
-**`7cs-structural-map` va primero, siempre.** Emite `spec/D1.bundles.tsv`, la tabla
+**`7cs-structural-map` va primero, siempre.** Emite `pipeline/spec/D1.bundles.tsv`, la tabla
 `bundle → prefijo` que `functional-map` necesita para numerar sus FR. Sin ella, el skill
 se detiene: son los prefijos los que evitan que dos bundles que tocan la misma entidad
 produzcan requisitos indistinguibles.
@@ -269,7 +271,7 @@ Los otros cuatro son independientes entre sí.
 | 5 | `/7cs-functional-map` × N | FR por bundle. **Una invocación por Functional** |
 | 6 | `/7cs-deployment-map` | Contexto técnico y NFR de operación |
 
-**Produce, por cada uno:** `spec/D1.{canvas}.fragment.md` y `spec/D1.{canvas}.traces.tsv`.
+**Produce, por cada uno:** `pipeline/spec/D1.{canvas}.fragment.md` y `pipeline/spec/D1.{canvas}.traces.tsv`.
 
 ### Qué revisar antes de seguir
 
@@ -295,18 +297,18 @@ Produce cinco archivos:
 
 | Archivo | Para qué |
 |---|---|
-| `spec/D1.prompt-constitution.md` | Se pega en `/speckit-constitution` |
-| `spec/D1.prompt-specify.md` | Se pega en `/speckit-specify` |
-| `spec/D1.prompt-plan.md` | Se pega en `/speckit-plan`, **después** de clarify |
-| `spec/D1.dudas.md` | Insumo de `/speckit-clarify`, ordenado por impacto |
-| `spec/D1.anexo-trazas.tsv` | Una fila por post-it. Insumo de la auditoría |
+| `pipeline/spec/D1.prompt-constitution.md` | Se pega en `/speckit-constitution` |
+| `pipeline/spec/D1.prompt-specify.md` | Se pega en `/speckit-specify` |
+| `pipeline/spec/D1.prompt-plan.md` | Se pega en `/speckit-plan`, **después** de clarify |
+| `pipeline/spec/D1.dudas.md` | Insumo de `/speckit-clarify`, ordenado por impacto |
+| `pipeline/spec/D1.anexo-trazas.tsv` | Una fila por post-it. Insumo de la auditoría |
 
 Compose **no reescribe contenido**. Ordena, deduplica y numera. Si un fragmento dice algo
 mal, se compone mal: el defecto se corrige en la tabla del skill de mapeo que lo produjo.
 
 ### `/7cs-spec-audit`
 
-Produce `spec/D1.auditoria.md` con las cuatro métricas y un veredicto.
+Produce `pipeline/spec/D1.auditoria.md` con las cuatro métricas y un veredicto.
 
 | Métrica | Qué mide | Meta | ¿Bloquea? |
 |---|---|---|---|
@@ -351,9 +353,39 @@ Ahora sí se pegan los prompts. **El orden importa.**
 >
 > Es el punto exacto donde el pipeline entero se vuelve inútil si te lo saltas.
 
-En este proyecto hay una duda que **siempre** estará abierta al llegar acá: la prioridad de
-las historias de usuario. La plantilla de Spec Kit exige P1/P2/P3; los canvas 7Cs no
-expresan valor ni urgencia. Ciérrala con el cliente en el paso 3.
+### Cómo se le pasa el prompt: pégalo, no lo referencies
+
+**Spec Kit no lee la ruta.** El skill `speckit-specify` lo dice en su outline: *"el texto que
+el usuario escribió después de `/speckit-specify` **es** la descripción del feature"*.
+
+Si escribes:
+
+```
+/speckit-specify pipeline/spec/D1.prompt-specify.md      ← ❌
+```
+
+el skill toma **la ruta literal como si fuera la descripción**: generará un nombre de
+feature a partir del nombre del archivo y escribirá esa cadena en el campo
+`**Input**: User description` de `spec.md`.
+
+Lo correcto es **pegar el contenido**:
+
+```
+/speckit-specify <contenido completo de D1.prompt-specify.md>      ← ✅
+```
+
+En la práctica también funciona pedirlo explícitamente —*"lee
+`pipeline/spec/D1.prompt-specify.md` y usa su contenido como descripción del feature"*—
+porque quien ejecuta el skill es Claude y tiene acceso al archivo. Pero eso depende de que
+interprete la intención, **no es parte del contrato del skill**. Para una corrida que
+quieras reproducible, pega el contenido.
+
+Los prompts están escritos para ser autocontenidos justamente por esto: se pegan sin editar.
+
+### La duda que siempre estará abierta
+
+La prioridad de las historias de usuario. La plantilla de Spec Kit exige P1/P2/P3; los
+canvas 7Cs no expresan valor ni urgencia. Ciérrala con el cliente en el paso 3.
 
 ---
 
@@ -364,15 +396,15 @@ origen.
 
 | Artefacto | Lo produce | Lo consume |
 |---|---|---|
-| `com/D1.indice.json` | **`canvas-ingest`** | los seis `extract` |
-| `com/D1.{canvas}.com.json` | `{canvas}-extract` | `{canvas}-map` · `spec-audit` |
-| `spec/D1.{canvas}.fragment.md` | `{canvas}-map` | `spec-compose` |
-| `spec/D1.{canvas}.traces.tsv` | `{canvas}-map` | `spec-compose` |
-| `spec/D1.bundles.tsv` | **`structural-map`** | `functional-map` · `deployment-map` · `spec-audit` |
-| `spec/D1.prompt-*.md` | `spec-compose` | Spec Kit · `spec-audit` |
-| `spec/D1.anexo-trazas.tsv` | `spec-compose` | `spec-audit` |
-| `spec/D1.dudas.md` | `spec-compose` | `/speckit-clarify` |
-| `spec/D1.auditoria.md` | `spec-audit` | Una persona |
+| `pipeline/com/D1.indice.json` | **`canvas-ingest`** | los seis `extract` |
+| `pipeline/com/D1.{canvas}.com.json` | `{canvas}-extract` | `{canvas}-map` · `spec-audit` |
+| `pipeline/spec/D1.{canvas}.fragment.md` | `{canvas}-map` | `spec-compose` |
+| `pipeline/spec/D1.{canvas}.traces.tsv` | `{canvas}-map` | `spec-compose` |
+| `pipeline/spec/D1.bundles.tsv` | **`structural-map`** | `functional-map` · `deployment-map` · `spec-audit` |
+| `pipeline/spec/D1.prompt-*.md` | `spec-compose` | Spec Kit · `spec-audit` |
+| `pipeline/spec/D1.anexo-trazas.tsv` | `spec-compose` | `spec-audit` |
+| `pipeline/spec/D1.dudas.md` | `spec-compose` | `/speckit-clarify` |
+| `pipeline/spec/D1.auditoria.md` | `spec-audit` | Una persona |
 
 **Los tres únicos cruces entre skills** son `indice.json` (del ingest a los seis extract),
 `bundles.tsv` (del structural al functional y al deployment) y el agregado que hace compose.

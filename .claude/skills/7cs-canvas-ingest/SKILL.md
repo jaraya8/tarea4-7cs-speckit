@@ -136,7 +136,7 @@ Si falla 1 o 2, no se emite el archivo: se reporta el problema.
 
 ## Salida
 
-`com/{delivery_id}.indice.json`, más un resumen en el chat: páginas totales, cuántas son
+`pipeline/com/{delivery_id}.indice.json`, más un resumen en el chat: páginas totales, cuántas son
 tableros, cuántas fuera de alcance, cuántos Functional, y los canvas que falten.
 
 ## Qué hacer con el índice
@@ -145,7 +145,7 @@ Los seis `7cs-*-extract` lo consumen para resolver su página. El orden es:
 
 ```
 /7cs-canvas-ingest  docs/entrega.pdf  D1     ← una vez
-      ↓  com/D1.indice.json
+      ↓  pipeline/com/D1.indice.json
 /7cs-business-context-extract  D1            ← resuelve su página sola
 …
 /7cs-functional-extract  D1                  ← ×functional_count
