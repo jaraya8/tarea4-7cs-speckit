@@ -190,6 +190,41 @@ Se dejó como duda abierta en vez de inventar prefijos de componente. **Arreglo 
 (`API.FC`, `API.CF`) o declarando explícitamente que los refinamientos de componente
 comparten numeración y que la desambiguación vive en la traza.
 
+### 2.6 Los identificadores de post-it colisionan entre COMs — **detectado al auditar**
+
+El hallazgo que aparece **una capa más arriba** que §2.2, y por el mismo motivo: el
+identificador no lleva el canvas.
+
+`D1-CON-01` y `D1-CON-02` existen en dos COM a la vez. `structural` y `deployment` tienen ambos
+una sección `Constraints`, con la misma abreviatura `CON` y correlativo por sección:
+
+| Identificador | En `structural` | En `deployment` |
+|---|---|---|
+| `D1-CON-01` | "Requiere conectividad sin modo offline" | "Bajo costo, baja mantención" |
+| `D1-CON-02` | "Bajo costo y baja mantención" | "Requiere conectividad sin modo offline" |
+
+Los textos están **cruzados**, así que una comparación ingenua entre el anexo de trazas y los COM
+reporta dos "citas alteradas" que no lo son. Así se descubrió.
+
+**No es una violación del contrato de extracción**, que solo exige unicidad *dentro* del COM (§3
+de `extraccion-com.md`), y eso se cumple. Pero `spec-audit` verifica unicidad **en toda la
+entrega**, y el anexo de trazas es un artefacto de entrega: 231 filas con 229 identificadores
+distintos. La fila sigue siendo inequívoca porque el anexo trae la columna `canvas`; el
+identificador por sí solo, no.
+
+**No bloqueó la corrida** —`C` se calcula por canvas y da 1,00— pero cualquier herramienta que
+indexe el anexo por `post_it_id` fusionaría dos post-its distintos en silencio.
+
+**Arreglo propuesto, para la próxima entrega:** intercalar el canvas, igual que `functional` ya
+intercala la instancia — `{delivery_id}-{CANVAS}-{ABREV}-{nn}`. Toca los 8 COM y los 8 traces, así
+que es mecánico pero amplio, y rehacerlo sobre D1 invalidaría los identificadores ya citados en
+tres prompts y una auditoría. Queda registrado y sin aplicar **a propósito**.
+
+**Lección de método:** las dos colisiones —§2.2 en los fragmentos y esta en los COM— son el mismo
+error de diseño en dos capas. El esquema de identificadores se pensó para ser estable *dentro* de
+un artefacto y nadie verificó qué pasaba al unir artefactos. Es exactamente el tipo de defecto
+que solo aparece al ejecutar.
+
 ### 2.5 La proporción de ascenso del Deployment no es la del corpus
 
 `deployment-map` advierte que en el corpus del documento fuente ascendieron 3 de 30

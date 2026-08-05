@@ -1,0 +1,232 @@
+post_it_id	canvas	seccion	texto	regla	destino	id_req
+D1-BPS-01	business_context	Business products & services	Venta de abarrotes al detalle productos de consumo diario a vecinos del barrio	R1	CONST/principles + SPEC/preamble	PR-001
+D1-BPS-02	business_context	Business products & services	Fiado (crédito informal) otorgamiento de crédito a clientes recurrentes, como servicio al vecino	R1	CONST/principles + SPEC/preamble	PR-002
+D1-BUA-01	business_context	Business units & actors	Dueño / almacenero (Juan) administra y opera el negocio	R1	SPEC/preamble	ACT-001
+D1-BUA-02	business_context	Business units & actors	Operador de relevo cónyuge o hermano	R1	SPEC/preamble	ACT-002
+D1-BUA-03	business_context	Business units & actors	Clientes / vecinos compradores y deudores de fiado	R1	SPEC/preamble	ACT-003
+D1-BUA-04	business_context	Business units & actors	Proveedor / distribuidor actor de negocio, no usa la app	R1	SPEC/preamble	ACT-004
+D1-BR-01	business_context	Business roles	Administrador del negocio decide compras, precios y a quién se fía	R1	SPEC/preamble	PERF-001
+D1-BR-02	business_context	Business roles	Vendedor / cajero	R1	SPEC/preamble	PERF-002
+D1-BR-03	business_context	Business roles	Cobrador de fiados	R1	SPEC/preamble	PERF-003
+D1-BR-04	business_context	Business roles	Comprador / abastecedor	R1	SPEC/preamble	PERF-004
+D1-BO-01	business_context	Business objects	Venta diaria monto del día	R1	SPEC/entities	ENT-001
+D1-BO-02	business_context	Business objects	Fiado / cuenta por cobrar	R1	SPEC/entities	ENT-002
+D1-BO-03	business_context	Business objects	Abono / pago de deuda	R1	SPEC/entities	ENT-003
+D1-BO-04	business_context	Business objects	Factura / orden de compra	R1	SPEC/entities	ENT-004
+D1-BO-05	business_context	Business objects	Flujo de caja diario	R1	SPEC/entities	ENT-005
+D1-BO-06	business_context	Business objects	Utilidad simple ventas − compras	R1	SPEC/entities	ENT-006
+D1-BO-07	business_context	Business objects	Ficha del cliente / vecino deudor identificación y contacto	R1	SPEC/entities	ENT-007
+D1-BP-01	business_context	Business processes	Ciclo de ventas diarias	R2	SPEC/user-stories	US-001
+D1-BP-02	business_context	Business processes	Otorgar y cobrar un fiado registrar → abonar → saldar	R2	SPEC/user-stories	US-002
+D1-BP-03	business_context	Business processes	Gestión de compras y pagos OC → recepción → factura → pago	R2	SPEC/user-stories	US-003
+D1-BP-04	business_context	Business processes	Cierre / cuadratura de caja	R2	SPEC/user-stories	US-004
+D1-BF-01	business_context	Business functions	Gestión de deudores cartera de vecinos y política de crédito	R1	SPEC/user-stories	EP-001
+D1-BF-02	business_context	Business functions	Gestión de proveedores	R1	SPEC/user-stories	EP-002
+D1-BF-03	business_context	Business functions	Administración de precios	R1	SPEC/user-stories	EP-003
+D1-BIE-01	business_context	Business infrastructure & equipment	Smartphone del dueño (Android)	R6	SPEC/assumptions + PLAN/technical-context	AS-BCC-001
+D1-BIE-02	business_context	Business infrastructure & equipment	POS del local (preliminar)	R7	SPEC/assumptions	AS-BCC-002
+D1-BIE-03	business_context	Business infrastructure & equipment	Cuaderno de fiados herramienta a reemplazar	R7	SPEC/assumptions	AS-BCC-003
+D1-BIE-04	business_context	Business infrastructure & equipment	Conexión a internet móvil	R7	SPEC/assumptions	AS-BCC-004
+D1-BL-01	business_context	Business locations	Barrio residencial, Chile una sola ubicación; local a pie de calle	R7	SPEC/assumptions	AS-BCC-005
+D1-BFC-01	business_context	Business facilities	Mostrador de atención / caja	R7	SPEC/assumptions	AS-BCC-006
+D1-BFC-02	business_context	Business facilities	Trastienda fuera de alcance	R7	SPEC/assumptions	AS-BCC-007
+D1-SFA-01	business_context	System's functional areas	Control financiero ingresos vs. egresos, caja, utilidad	R1	SPEC/preamble	FA-001
+D1-SFA-02	business_context	System's functional areas	Gestión de crédito y cobranza	R1	SPEC/preamble	FA-002
+D1-SFA-03	business_context	System's functional areas	Visibilidad analítica / reportería	R1	SPEC/preamble	FA-003
+D1-STK-01	architectural_context	Stakeholders	Dueño / almacenero usuario principal y patrocinador	R1	SPEC/preamble	VAL-001
+D1-STK-02	architectural_context	Stakeholders	Operador de relevo	R1	SPEC/preamble	VAL-002
+D1-STK-03	architectural_context	Stakeholders	Clientes / vecinos deudores	R1	SPEC/preamble	VAL-003
+D1-STK-04	architectural_context	Stakeholders	Proveedor / distribuidor no interactúa con el sistema	R1	SPEC/preamble	VAL-004
+D1-STK-05	architectural_context	Stakeholders	Equipo de desarrollo	R1	SPEC/preamble	VAL-005
+D1-BST-01	architectural_context	Business strategy	Reducir fugas de dinero recuperar fiados y decidir con datos	R-Q	CONST/principles	P1
+D1-ITS-01	architectural_context	IT strategy	Móvil simple y de bajo costo sin ERP/POS complejo	R1	CONST/principles	P2
+D1-ITS-02	architectural_context	IT strategy	Digitalizar el registro de fiados el cuaderno pasa a la app	R1	CONST/principles	P3
+D1-BGD-01	architectural_context	Business goals & drivers	Asegurar y acelerar la cobranza	R5	SPEC/sc	SC-001
+D1-BGD-02	architectural_context	Business goals & drivers	Visibilidad analítica simple	R5	SPEC/sc	SC-002
+D1-BGD-03	architectural_context	Business goals & drivers	Modernización respetuosa	R5	SPEC/sc	SC-003
+D1-TGD-01	architectural_context	Technology goals & drivers	Integración flexible de ventas POS o ingreso manual (preliminar)	R5	SPEC/sc + PLAN/technical-context	SC-004
+D1-TGD-02	architectural_context	Technology goals & drivers	Stack liviano y de baja mantención	R6	PLAN/technical-context	TC-ACC-001
+D1-BSP-01	architectural_context	Business standards & policies	Política de fiado a quién se fía y límites informales	R7	CONST/constraints	CN-ACC-001
+D1-BSP-02	architectural_context	Business standards & policies	Confianza del barrio cobrar sin dañar relaciones	R7	CONST/constraints	CN-ACC-002
+D1-TSP-01	architectural_context	Technology standards & policies	Datos financieros sensibles resguardo y privacidad — Ley 19.628	R6	PLAN/technical-context + CONST/constraints	TC-ACC-002
+D1-SC-01	architectural_context	Situational constraints	Usuario de baja sofisticación digital	R7	SPEC/assumptions	AS-ACC-001
+D1-SC-02	architectural_context	Situational constraints	Presupuesto acotado del microempresario	R7	SPEC/assumptions	AS-ACC-002
+D1-SC-03	architectural_context	Situational constraints	Baja disposición a pagar por software	R7	SPEC/assumptions	AS-ACC-003
+D1-SC-04	architectural_context	Situational constraints	Validación con usuarios reales	R7	SPEC/assumptions	AS-ACC-004
+D1-BPR-01	architectural_context	Business principles	Confianza por sobre features	R1	CONST/principles	P4
+D1-BPR-02	architectural_context	Business principles	No convertir al almacenero en contador	R1	CONST/principles	P5
+D1-BPR-03	architectural_context	Business principles	Respetar el ritmo comunitario	R1	CONST/principles	P6
+D1-TPR-01	architectural_context	Technical principles	Sin jerga técnica	R1	CONST/principles	P7
+D1-TPR-02	architectural_context	Technical principles	Móvil primero, móvil único	R1	CONST/principles	P8
+D1-TPR-03	architectural_context	Technical principles	Ingreso de datos manual y simple formularios acotados, sin OCR	R1	CONST/principles	P9
+D1-SU-01	system_context	Source users	Dueño / almacenero ingresa ventas, fiados, abonos y facturas/OC	R1	SPEC/user-stories	ACT-SRC-001
+D1-SU-02	system_context	Source users	Operador de relevo ingresa ventas y cobros	R1	SPEC/user-stories	ACT-SRC-002
+D1-UII-01	system_context	User data input interfaces	Formulario de venta diaria ingreso manual consolidado	R2	SPEC/fr	FR-INT-001
+D1-UII-02	system_context	User data input interfaces	Formulario de registro de fiado vecino + monto	R2	SPEC/fr	FR-INT-002
+D1-UII-03	system_context	User data input interfaces	Formulario de abono / pago de deuda	R2	SPEC/fr	FR-INT-003
+D1-UII-04	system_context	User data input interfaces	Formulario de factura / orden de compra	R2	SPEC/fr	FR-INT-004
+D1-UOI-01	system_context	User data output interfaces	Tablero de flujo de caja diario	R2	SPEC/fr	FR-INT-005
+D1-UOI-02	system_context	User data output interfaces	Tablero financiero de utilidad simple ventas − compras	R2	SPEC/fr	FR-INT-006
+D1-UOI-03	system_context	User data output interfaces	Consulta de cuenta por vecino saldo e historial	R2	SPEC/fr	FR-INT-007
+D1-UOI-04	system_context	User data output interfaces	Alertas de cobro al dueño	R2	SPEC/fr	FR-INT-008
+D1-TU-01	system_context	Target users	Dueño / almacenero consume reportes y alertas	R1	SPEC/user-stories	ACT-TGT-001
+D1-TU-02	system_context	Target users	Operador de relevo consulta saldos	R1	SPEC/user-stories	ACT-TGT-002
+D1-TU-03	system_context	Target users	Cliente / vecino recibe el recordatorio (vía WhatsApp)	R-T	SPEC/user-stories + PLAN/technical-context	ACT-TGT-003
+D1-SS-01	system_context	Source systems	POS del local (preliminar) total de ventas diarias	R7	SPEC/assumptions	AS-SCC-001
+D1-SII-01	system_context	System data input interfaces	Importador de ventas desde POS (preliminar) API o webhook	R4	SPEC/fr	FR-API-003
+D1-SOI-01	system_context	System data output interfaces	Envío de mensaje de cobro a WhatsApp enlace wa.me o API	R-T	SPEC/fr + PLAN/technical-context	FR-API-011
+D1-TS-01	system_context	Target systems	WhatsApp canal de recordatorios de cobro	R-T	SPEC/fr + PLAN/technical-context	FR-API-011
+D1-SR-01	system_context	Source repositories	"No aplica — sin repositorios externos (si POS fuese ""por archivo"", iría aquí)"	R7	SPEC/assumptions	AS-SCC-002
+D1-RII-01	system_context	Repository data input interfaces	No aplica	R7	SPEC/assumptions	AS-SCC-003
+D1-ROI-01	system_context	Repository data output interfaces	No aplica	R7	SPEC/assumptions	AS-SCC-004
+D1-TR-01	system_context	Target repositories	No aplica — la BD del sistema es interna (→ Structural Canvas)	R7	SPEC/assumptions	AS-SCC-005
+D1-SD-01	system_context	Source devices	No aplica — sin sensores ni datos propios del dispositivo	R7	SPEC/assumptions	AS-SCC-006
+D1-DII-01	system_context	Device data input interfaces	No aplica	R7	SPEC/assumptions	AS-SCC-007
+D1-DOI-01	system_context	Device data output interfaces	Notificaciones push alertas hacia el teléfono	R3	SPEC/fr	FR-API-012
+D1-TD-01	system_context	Target devices	Smartphone del dueño / operador receptor de las push	R7	SPEC/assumptions + SPEC/edge-cases	AS-SCC-008|EC-SCC-001
+D1-FIN-01	structural	Data input interfaces to frontend bundles	Formularios del System Context venta diaria, fiado, abono, factura/OC	R3	PLAN/technical-context	TC-STR-001
+D1-FIN-02	structural	Data input interfaces to frontend bundles	Respuestas del backend vía API REST	R6	PLAN/technical-context	TC-STR-002
+D1-FE-01	structural	Frontend bundles	Web App móvil (UI) módulos Ventas/Ingresos, Fiados/Cobranza, Compras/Egresos y Reportes	R6	PLAN/structure	ST-STR-001
+D1-FOUT-01	structural	Data output interfaces from frontend bundles	Tableros y consultas flujo de caja, utilidad simple, cuenta por vecino, alertas	R3	PLAN/technical-context	TC-STR-003
+D1-FOUT-02	structural	Data output interfaces from frontend bundles	Llamadas API al backend	R3	PLAN/technical-context	TC-STR-004
+D1-FOUT-03	structural	Data output interfaces from frontend bundles	Enlace a WhatsApp redirect wa.me para el recordatorio	R6	PLAN/technical-context	TC-STR-005
+D1-BIN-01	structural	Data input interfaces to backend bundles	API REST desde la app	R6	PLAN/technical-context	TC-STR-006
+D1-BIN-02	structural	Data input interfaces to backend bundles	Webhook / importación de POS (preliminar) atendida por el comp. Integración POS	R3	PLAN/technical-context	TC-STR-007
+D1-BE-01	structural	Backend bundles	API Backend (monolito modular) único bundle de backend · componentes: Fiados/Cobranza · Caja y Finanzas · Notificaciones · Integración POS (→ Functional)	R6	PLAN/structure	ST-STR-002
+D1-BOUT-01	structural	Data output interfaces from backend bundles	Respuestas API a la app	R3	PLAN/technical-context	TC-STR-008
+D1-BOUT-02	structural	Data output interfaces from backend bundles	Mensajes a WhatsApp vía API (comp. Notificaciones)	R6	PLAN/technical-context	TC-STR-009
+D1-BOUT-03	structural	Data output interfaces from backend bundles	Notificaciones push	R3	PLAN/technical-context	TC-STR-010
+D1-BOUT-04	structural	Data output interfaces from backend bundles	Consultas al repositorio	R3	PLAN/technical-context	TC-STR-011
+D1-RIN-01	structural	Data input interfaces to repository bundles	ORM / consultas SQL	R6	PLAN/technical-context	TC-STR-012
+D1-RE-01	structural	Repository bundles	Esquema de base de datos relacional ventas, compras, fiados, abonos, caja, vecinos	R6	PLAN/structure	ST-STR-003
+D1-ROUT-01	structural	Data output interfaces from repository bundles	ORM / consultas SQL	R6	PLAN/technical-context	TC-STR-013
+D1-PL-01	structural	Platform & Infrastructure bundles	Configuración integración WhatsApp (preliminar) WhatsApp Business API o enlace wa.me	R6	PLAN/structure	ST-STR-004
+D1-PL-02	structural	Platform & Infrastructure bundles	Configuración de notificaciones push (preliminar) p. ej. FCM	R6	PLAN/structure	ST-STR-005
+D1-DV-01	structural	Device bundles	No aplica — web app: no se instala ningún artefacto propio en el dispositivo	R7	PLAN/structure	ST-STR-006
+D1-CON-01	structural	Constraints	Requiere conectividad sin modo offline	R7	CONST/constraints + PLAN/technical-context	CN-STR-001
+D1-CON-02	structural	Constraints	Bajo costo y baja mantención	R7	CONST/constraints + PLAN/technical-context	CN-STR-002
+D1-CON-03	structural	Constraints	Web app principio “móvil primero, móvil único”	R6	CONST/constraints + PLAN/technical-context	CN-STR-003
+D1-api-backend-BC-01	functional/api-backend	Bundles & components	Fiados / Cobranza componente complejo → 6.2	R1	PLAN/structure	ST-API-001
+D1-api-backend-BC-02	functional/api-backend	Bundles & components	Caja y Finanzas componente complejo → 6.3	R1	PLAN/structure	ST-API-002
+D1-api-backend-BC-03	functional/api-backend	Bundles & components	Notificaciones despacho de recordatorios y alertas	R1	PLAN/structure	ST-API-003
+D1-api-backend-BC-04	functional/api-backend	Bundles & components	Integración POS (preliminar)	R1	PLAN/structure	ST-API-004
+D1-api-backend-CON-01	functional/api-backend	Constraints	Requiere conectividad sin modo offline	R7	PLAN/technical-context	TC-API-001
+D1-api-backend-CON-02	functional/api-backend	Constraints	Sin jerga contable en las salidas	R7	PLAN/technical-context	TC-API-002
+D1-api-backend-UIN-01	functional/api-backend	User inputs	No aplica — el usuario interactúa con el frontend	R7	SPEC/assumptions	AS-API-001
+D1-api-backend-UPI-01	functional/api-backend	UI-processing inputs	No aplica	R7	SPEC/assumptions	AS-API-002
+D1-api-backend-AIN-01	functional/api-backend	API inputs	API command para el frontend venta diaria, fiado, abono, factura/OC, ajuste de caja	R3	SPEC/fr	FR-API-001
+D1-api-backend-AIN-02	functional/api-backend	API inputs	API query para el frontend saldos, historiales, métricas	R3	SPEC/fr	FR-API-002
+D1-api-backend-AIN-03	functional/api-backend	API inputs	Webhook de importación POS (preliminar)	R3	SPEC/fr	FR-API-003
+D1-api-backend-DIM-01	functional/api-backend	Data imports	No aplica — salvo variante “archivo POS” (pendiente)	R7	SPEC/assumptions	AS-API-003
+D1-api-backend-EH-01	functional/api-backend	Event handlers	Al registrar fiado / abono actualiza cuenta y saldo	R2	SPEC/fr	FR-API-004
+D1-api-backend-EH-02	functional/api-backend	Event handlers	Al cierre de jornada consolida la caja	R2	SPEC/fr	FR-API-038
+D1-api-backend-DO-01	functional/api-backend	Data objects	Cuenta de Fiado	R1	SPEC/entities	ENT-API-001
+D1-api-backend-DO-02	functional/api-backend	Data objects	Movimiento de deuda / Abono	R1	SPEC/entities	ENT-API-002
+D1-api-backend-DO-03	functional/api-backend	Data objects	Vecino / Cliente	R1	SPEC/entities	ENT-API-003
+D1-api-backend-DO-04	functional/api-backend	Data objects	Venta Diaria	R1	SPEC/entities	ENT-API-004
+D1-api-backend-DO-05	functional/api-backend	Data objects	Documento de Egreso	R1	SPEC/entities	ENT-API-005
+D1-api-backend-DO-06	functional/api-backend	Data objects	Movimiento de Caja	R1	SPEC/entities	ENT-API-006
+D1-api-backend-DO-07	functional/api-backend	Data objects	Utilidad simple	R1	SPEC/entities	ENT-API-007
+D1-api-backend-UVR-01	functional/api-backend	User visualizations, reports & notifications	Tableros de flujo de caja y utilidad simple	R2	SPEC/fr	FR-API-006
+D1-api-backend-UVR-02	functional/api-backend	User visualizations, reports & notifications	Consulta por vecino y listado de deudores	R2	SPEC/fr	FR-API-007
+D1-api-backend-UVR-03	functional/api-backend	User visualizations, reports & notifications	Recordatorio de cobro (WhatsApp) y alertas al dueño	R-T	SPEC/fr + PLAN/technical-context	FR-API-008
+D1-api-backend-UPO-01	functional/api-backend	UI-processing outputs	Datos para refresco de pantalla saldos, totales y gráficos simples	R2	SPEC/fr	FR-API-009
+D1-api-backend-AOUT-01	functional/api-backend	API outputs	Respuestas API (JSON) al frontend	R3	SPEC/fr	FR-API-010
+D1-api-backend-AOUT-02	functional/api-backend	API outputs	Command API a WhatsApp envío del mensaje de cobro	R-T	SPEC/fr + PLAN/technical-context	FR-API-011
+D1-api-backend-AOUT-03	functional/api-backend	API outputs	Push al dispositivo	R3	SPEC/fr	FR-API-012
+D1-api-backend-DEX-01	functional/api-backend	Data exports	Exportar resumen financiero (opcional)	R3	SPEC/fr	FR-API-013
+D1-api-backend-ET-01	functional/api-backend	Event triggers	Deuda supera N días	R2	SPEC/fr + SPEC/edge-cases	FR-API-014|EC-API-001
+D1-api-backend-ET-02	functional/api-backend	Event triggers	Fin de jornada	R2	SPEC/fr + SPEC/edge-cases	FR-API-015|EC-API-002
+D1-api-backend-HLP-01	functional/api-backend	Helpers	Ver canvases por componente (6.2 y 6.3)	R7	PLAN/structure	ST-API-005
+D1-api-backend-JOB-01	functional/api-backend	Jobs	Barrido diario de deudas vencidas (preliminar)	R4	SPEC/fr	FR-API-033
+D1-api-backend-JOB-02	functional/api-backend	Jobs	Cierre de caja nocturno programado	R4	SPEC/fr	FR-API-047
+D1-api-backend-TST-01	functional/api-backend	Technology stack	Backend: Node.js	R6	PLAN/technical-context	TC-API-003
+D1-api-backend-TST-02	functional/api-backend	Technology stack	DB: PostgreSQL	R6	PLAN/technical-context	TC-API-004
+D1-api-backend-TST-03	functional/api-backend	Technology stack	Mensajería: WhatsApp API / wa.me	R6	PLAN/technical-context	TC-API-005
+D1-api-backend-TST-04	functional/api-backend	Technology stack	API REST	R6	PLAN/technical-context	TC-API-006
+D1-fiados-cobranza-BC-01	functional/fiados-cobranza	Bundles & components	Gestor de cuentas de fiado	R1	PLAN/structure	ST-API-006
+D1-fiados-cobranza-BC-02	functional/fiados-cobranza	Bundles & components	Gestor de abonos / pagos	R1	PLAN/structure	ST-API-007
+D1-fiados-cobranza-BC-03	functional/fiados-cobranza	Bundles & components	Generador de recordatorios	R1	PLAN/structure	ST-API-008
+D1-fiados-cobranza-CON-01	functional/fiados-cobranza	Constraints	Máximo 3 toques; tono amable	R7	PLAN/technical-context	TC-API-007
+D1-fiados-cobranza-CON-02	functional/fiados-cobranza	Constraints	Requiere conectividad sin modo offline	R7	PLAN/technical-context	TC-API-008
+D1-fiados-cobranza-UIN-01	functional/fiados-cobranza	User inputs	No aplica — componente de backend	R7	SPEC/assumptions	AS-API-004
+D1-fiados-cobranza-UPI-01	functional/fiados-cobranza	UI-processing inputs	No aplica — validación y búsqueda de vecino en el frontend	R7	SPEC/assumptions	AS-API-005
+D1-fiados-cobranza-AIN-01	functional/fiados-cobranza	API inputs	Registrar fiado vecino + monto (desde el frontend)	R3	SPEC/fr	FR-API-018
+D1-fiados-cobranza-AIN-02	functional/fiados-cobranza	API inputs	Registrar abono / pago	R3	SPEC/fr	FR-API-019
+D1-fiados-cobranza-AIN-03	functional/fiados-cobranza	API inputs	Gatillar recordatorio de cobro	R3	SPEC/fr	FR-API-020
+D1-fiados-cobranza-AIN-04	functional/fiados-cobranza	API inputs	Consultar saldo e historial de un vecino	R3	SPEC/fr	FR-API-021
+D1-fiados-cobranza-DIM-01	functional/fiados-cobranza	Data imports	No aplica — el fiado nace solo del formulario de fiado (ver 1.2)	R7	SPEC/assumptions	AS-API-006
+D1-fiados-cobranza-EH-01	functional/fiados-cobranza	Event handlers	Al registrar fiado crea/actualiza la cuenta	R2	SPEC/fr	FR-API-022
+D1-fiados-cobranza-EH-02	functional/fiados-cobranza	Event handlers	Al registrar abono recalcula el saldo	R2	SPEC/fr	FR-API-023
+D1-fiados-cobranza-DO-01	functional/fiados-cobranza	Data objects	Cuenta de Fiado vecino, saldo, historial	R1	SPEC/entities	ENT-API-008
+D1-fiados-cobranza-DO-02	functional/fiados-cobranza	Data objects	Movimiento de deuda / Abono	R1	SPEC/entities	ENT-API-009
+D1-fiados-cobranza-DO-03	functional/fiados-cobranza	Data objects	Vecino / Cliente identificación y contacto	R1	SPEC/entities	ENT-API-010
+D1-fiados-cobranza-UVR-01	functional/fiados-cobranza	User visualizations, reports & notifications	Consulta de cuenta por vecino	R2	SPEC/fr	FR-API-024
+D1-fiados-cobranza-UVR-02	functional/fiados-cobranza	User visualizations, reports & notifications	Listado de deudores por antigüedad	R2	SPEC/fr	FR-API-025
+D1-fiados-cobranza-UVR-03	functional/fiados-cobranza	User visualizations, reports & notifications	Recordatorio de cobro mensaje listo para WhatsApp	R-T	SPEC/fr + PLAN/technical-context	FR-API-026
+D1-fiados-cobranza-UPO-01	functional/fiados-cobranza	UI-processing outputs	Saldo actualizado datos para refresco en pantalla	R2	SPEC/fr	FR-API-027
+D1-fiados-cobranza-AOUT-01	functional/fiados-cobranza	API outputs	Saldo e historial (JSON)	R3	SPEC/fr	FR-API-028
+D1-fiados-cobranza-AOUT-02	functional/fiados-cobranza	API outputs	Mensaje de cobro hacia WhatsApp command al comp. Notificaciones	R-T	SPEC/fr + PLAN/technical-context	FR-API-029
+D1-fiados-cobranza-DEX-01	functional/fiados-cobranza	Data exports	No aplica	R7	SPEC/assumptions	AS-API-007
+D1-fiados-cobranza-ET-01	functional/fiados-cobranza	Event triggers	Deuda supera N días sugiere enviar recordatorio	R2	SPEC/fr + SPEC/edge-cases	FR-API-030|EC-API-003
+D1-fiados-cobranza-HLP-01	functional/fiados-cobranza	Helpers	Formateador de mensaje de cobro	R2	SPEC/fr	FR-API-031
+D1-fiados-cobranza-HLP-02	functional/fiados-cobranza	Helpers	Cálculo de antigüedad de deuda	R2	SPEC/fr	FR-API-032
+D1-fiados-cobranza-JOB-01	functional/fiados-cobranza	Jobs	Barrido diario de deudas vencidas (preliminar)	R4	SPEC/fr	FR-API-033
+D1-fiados-cobranza-TST-01	functional/fiados-cobranza	Technology stack	Mismo stack del bundle API Backend (6.1)	R6	PLAN/technical-context	TC-API-009
+D1-caja-finanzas-BC-01	functional/caja-finanzas	Bundles & components	Registro de ingresos ventas diarias	R1	PLAN/structure	ST-API-009
+D1-caja-finanzas-BC-02	functional/caja-finanzas	Bundles & components	Registro de egresos facturas / OC	R1	PLAN/structure	ST-API-010
+D1-caja-finanzas-BC-03	functional/caja-finanzas	Bundles & components	Calculador de flujo y utilidad simple	R1	PLAN/structure	ST-API-011
+D1-caja-finanzas-BC-04	functional/caja-finanzas	Bundles & components	Cierre de caja	R1	PLAN/structure	ST-API-012
+D1-caja-finanzas-CON-01	functional/caja-finanzas	Constraints	Sin jerga contable	R7	PLAN/technical-context	TC-API-010
+D1-caja-finanzas-CON-02	functional/caja-finanzas	Constraints	Visualizaciones comprensibles sin conocimiento contable	R7	PLAN/technical-context	TC-API-011
+D1-caja-finanzas-UIN-01	functional/caja-finanzas	User inputs	No aplica — componente de backend	R7	SPEC/assumptions	AS-API-008
+D1-caja-finanzas-UPI-01	functional/caja-finanzas	UI-processing inputs	No aplica — validación de montos y fechas en el frontend	R7	SPEC/assumptions	AS-API-009
+D1-caja-finanzas-AIN-01	functional/caja-finanzas	API inputs	Ingreso consolidado de ventas del día	R3	SPEC/fr	FR-API-034
+D1-caja-finanzas-AIN-02	functional/caja-finanzas	API inputs	Registro de factura / orden de compra	R3	SPEC/fr	FR-API-035
+D1-caja-finanzas-AIN-03	functional/caja-finanzas	API inputs	Ajuste manual de caja	R3	SPEC/fr	FR-API-036
+D1-caja-finanzas-AIN-04	functional/caja-finanzas	API inputs	Importación de ventas desde POS (preliminar) vía Integración POS	R3	SPEC/fr	FR-API-037
+D1-caja-finanzas-DIM-01	functional/caja-finanzas	Data imports	No aplica — salvo variante “archivo POS” (pendiente)	R7	SPEC/assumptions	AS-API-010
+D1-caja-finanzas-EH-01	functional/caja-finanzas	Event handlers	Al cierre de jornada consolida la caja	R2	SPEC/fr	FR-API-038
+D1-caja-finanzas-DO-01	functional/caja-finanzas	Data objects	Venta Diaria monto, fecha	R1	SPEC/entities	ENT-API-011
+D1-caja-finanzas-DO-02	functional/caja-finanzas	Data objects	Documento de Egreso factura / orden de compra	R1	SPEC/entities	ENT-API-012
+D1-caja-finanzas-DO-03	functional/caja-finanzas	Data objects	Movimiento de Caja	R1	SPEC/entities	ENT-API-013
+D1-caja-finanzas-DO-04	functional/caja-finanzas	Data objects	Utilidad simple ventas − compras	R1	SPEC/entities	ENT-API-014
+D1-caja-finanzas-UVR-01	functional/caja-finanzas	User visualizations, reports & notifications	Resumen de flujo de caja diario	R2	SPEC/fr	FR-API-039
+D1-caja-finanzas-UVR-02	functional/caja-finanzas	User visualizations, reports & notifications	Tablero financiero de utilidad simple	R2	SPEC/fr	FR-API-040
+D1-caja-finanzas-UPO-01	functional/caja-finanzas	UI-processing outputs	Gráficos simples y totales datos para visualización	R2	SPEC/fr	FR-API-041
+D1-caja-finanzas-AOUT-01	functional/caja-finanzas	API outputs	Métricas financieras (JSON)	R3	SPEC/fr	FR-API-042
+D1-caja-finanzas-DEX-01	functional/caja-finanzas	Data exports	Exportar resumen (opcional)	R3	SPEC/fr	FR-API-043
+D1-caja-finanzas-ET-01	functional/caja-finanzas	Event triggers	Fin de jornada gatilla cierre de caja automatizado	R2	SPEC/fr + SPEC/edge-cases	FR-API-044|EC-API-004
+D1-caja-finanzas-HLP-01	functional/caja-finanzas	Helpers	Cálculo de utilidad simple	R2	SPEC/fr	FR-API-045
+D1-caja-finanzas-HLP-02	functional/caja-finanzas	Helpers	Agregador diario / semanal	R2	SPEC/fr	FR-API-046
+D1-caja-finanzas-JOB-01	functional/caja-finanzas	Jobs	Cierre de caja nocturno programado	R4	SPEC/fr	FR-API-047
+D1-caja-finanzas-TST-01	functional/caja-finanzas	Technology stack	Mismo stack del bundle API Backend (6.1)	R6	PLAN/technical-context	TC-API-012
+D1-ENV-01	deployment	Environments	Desarrollo	R7	SPEC/assumptions	AS-DEP-001
+D1-ENV-02	deployment	Environments	Pruebas	R7	SPEC/assumptions	AS-DEP-002
+D1-ENV-03	deployment	Environments	Producción entorno descrito en este canvas	R7	SPEC/assumptions	AS-DEP-003
+D1-CON-01	deployment	Constraints	Bajo costo, baja mantención	R7	CONST/constraints + PLAN/technical-context	CN-DEP-001
+D1-CON-02	deployment	Constraints	Requiere conectividad sin modo offline	R7	CONST/constraints + PLAN/technical-context	CN-DEP-002
+D1-BND-01	deployment	Bundles	Front: web app React + TypeScript	R6	PLAN/structure	ST-DEP-001
+D1-BND-02	deployment	Bundles	API Backend (monolito modular) componentes no desplegables por separado	R6	PLAN/structure	ST-DEP-002
+D1-BND-03	deployment	Bundles	Esquema de base de datos	R6	PLAN/structure	ST-DEP-003
+D1-MW-01	deployment	Middleware	PostgreSQL motor de BD: el bundle es el esquema, el motor es middleware	R6	PLAN/technical-context	TC-DEP-001
+D1-RT-01	deployment	Runtime	Node.js	R6	PLAN/technical-context	TC-DEP-002
+D1-RT-02	deployment	Runtime	Browser runtime del frontend web	R6	PLAN/technical-context	TC-DEP-003
+D1-ORC-01	deployment	Orchestration & scheduling	Scheduler / cron (preliminar) cierre de caja nocturno y barrido de deudas	R6	PLAN/technical-context	TC-DEP-004
+D1-CRT-01	deployment	Container runtimes	Docker (preliminar)	R6	PLAN/technical-context	TC-DEP-005
+D1-OS-01	deployment	Operating systems	Linux (servidor)	R6	PLAN/technical-context + SPEC/assumptions	TC-DEP-006|AS-DEP-004
+D1-OS-02	deployment	Operating systems	Android / iOS (smartphone) donde corre el browser	R6	PLAN/technical-context + SPEC/assumptions	TC-DEP-007|AS-DEP-004
+D1-VE-01	deployment	Virtualization engines	No se gestiona directamente — delegado al proveedor cloud (preliminar)	R7	PLAN/technical-context	TC-DEP-008
+D1-CA-01	deployment	Cloud abstractions	PaaS / contenedores gestionados (preliminar) candidato: AWS Fargate	R6	PLAN/technical-context	TC-DEP-009
+D1-CA-02	deployment	Cloud abstractions	Base de datos gestionada (preliminar) candidato: Aurora / RDS PostgreSQL	R6	PLAN/technical-context	TC-DEP-010
+D1-HW-01	deployment	Hardware	Smartphone del dueño / operador (cliente)	R6	PLAN/technical-context	TC-DEP-011
+D1-HW-02	deployment	Hardware	Infraestructura cloud del proveedor	R6	PLAN/technical-context	TC-DEP-012
+D1-LOC-01	deployment	Locations	Local del almacén (cliente)	R7	PLAN/technical-context	TC-DEP-013
+D1-LOC-02	deployment	Locations	Datacenter cloud, región Sudamérica candidata: São Paulo (preliminar)	R6	PLAN/technical-context	TC-DEP-014
+D1-NET-01	deployment	Networks	Internet móvil (3G/4G/WiFi) conectividad requerida para operar	R6	PLAN/technical-context	TC-DEP-015
+D1-NET-02	deployment	Networks	HTTPS / TLS todo el tráfico cifrado — dato financiero sensible	R6	PLAN/technical-context	TC-DEP-016
+D1-INS-01	deployment	Installation	Cliente: sin instalación web app, se accede por browser	R-T	SPEC/assumptions + PLAN/technical-context	AS-DEP-005
+D1-INS-02	deployment	Installation	Servidor: despliegue por contenedores con CI/CD (preliminar)	R-T	SPEC/assumptions + PLAN/technical-context	AS-DEP-006
+D1-OPE-01	deployment	Operation	Monitoreo básico	R7	SPEC/assumptions	AS-DEP-007
+D1-OPE-02	deployment	Operation	Respaldos automáticos de base de datos	R7	SPEC/assumptions	AS-DEP-008
+D1-OPE-03	deployment	Operation	Escalado gestionado por el proveedor (preliminar)	R7	SPEC/assumptions	AS-DEP-009
