@@ -1,0 +1,27 @@
+post_it_id	canvas	seccion	texto	regla	destino	id_req
+D1-STK-01	architectural_context	Stakeholders	Dueño / almacenero usuario principal y patrocinador	R1	SPEC/preamble	VAL-001
+D1-STK-02	architectural_context	Stakeholders	Operador de relevo	R1	SPEC/preamble	VAL-002
+D1-STK-03	architectural_context	Stakeholders	Clientes / vecinos deudores	R1	SPEC/preamble	VAL-003
+D1-STK-04	architectural_context	Stakeholders	Proveedor / distribuidor no interactúa con el sistema	R1	SPEC/preamble	VAL-004
+D1-STK-05	architectural_context	Stakeholders	Equipo de desarrollo	R1	SPEC/preamble	VAL-005
+D1-BST-01	architectural_context	Business strategy	Reducir fugas de dinero recuperar fiados y decidir con datos	R-Q	CONST/principles	P1
+D1-ITS-01	architectural_context	IT strategy	Móvil simple y de bajo costo sin ERP/POS complejo	R1	CONST/principles	P2
+D1-ITS-02	architectural_context	IT strategy	Digitalizar el registro de fiados el cuaderno pasa a la app	R1	CONST/principles	P3
+D1-BGD-01	architectural_context	Business goals & drivers	Asegurar y acelerar la cobranza	R5	SPEC/sc	SC-001
+D1-BGD-02	architectural_context	Business goals & drivers	Visibilidad analítica simple	R5	SPEC/sc	SC-002
+D1-BGD-03	architectural_context	Business goals & drivers	Modernización respetuosa	R5	SPEC/sc	SC-003
+D1-TGD-01	architectural_context	Technology goals & drivers	Integración flexible de ventas POS o ingreso manual (preliminar)	R5	SPEC/sc + PLAN/technical-context	SC-004
+D1-TGD-02	architectural_context	Technology goals & drivers	Stack liviano y de baja mantención	R6	PLAN/technical-context	TC-ACC-001
+D1-BSP-01	architectural_context	Business standards & policies	Política de fiado a quién se fía y límites informales	R7	CONST/constraints	CN-ACC-001
+D1-BSP-02	architectural_context	Business standards & policies	Confianza del barrio cobrar sin dañar relaciones	R7	CONST/constraints	CN-ACC-002
+D1-TSP-01	architectural_context	Technology standards & policies	Datos financieros sensibles resguardo y privacidad — Ley 19.628	R6	PLAN/technical-context + CONST/constraints	TC-ACC-002
+D1-SC-01	architectural_context	Situational constraints	Usuario de baja sofisticación digital	R7	SPEC/assumptions	AS-ACC-001
+D1-SC-02	architectural_context	Situational constraints	Presupuesto acotado del microempresario	R7	SPEC/assumptions	AS-ACC-002
+D1-SC-03	architectural_context	Situational constraints	Baja disposición a pagar por software	R7	SPEC/assumptions	AS-ACC-003
+D1-SC-04	architectural_context	Situational constraints	Validación con usuarios reales	R7	SPEC/assumptions	AS-ACC-004
+D1-BPR-01	architectural_context	Business principles	Confianza por sobre features	R1	CONST/principles	P4
+D1-BPR-02	architectural_context	Business principles	No convertir al almacenero en contador	R1	CONST/principles	P5
+D1-BPR-03	architectural_context	Business principles	Respetar el ritmo comunitario	R1	CONST/principles	P6
+D1-TPR-01	architectural_context	Technical principles	Sin jerga técnica	R1	CONST/principles	P7
+D1-TPR-02	architectural_context	Technical principles	Móvil primero, móvil único	R1	CONST/principles	P8
+D1-TPR-03	architectural_context	Technical principles	Ingreso de datos manual y simple formularios acotados, sin OCR	R1	CONST/principles	P9

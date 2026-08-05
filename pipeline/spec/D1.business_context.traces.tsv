@@ -1,0 +1,35 @@
+post_it_id	canvas	seccion	texto	regla	destino	id_req
+D1-BPS-01	business_context	Business products & services	Venta de abarrotes al detalle productos de consumo diario a vecinos del barrio	R1	CONST/principles + SPEC/preamble	PR-001
+D1-BPS-02	business_context	Business products & services	Fiado (crédito informal) otorgamiento de crédito a clientes recurrentes, como servicio al vecino	R1	CONST/principles + SPEC/preamble	PR-002
+D1-BUA-01	business_context	Business units & actors	Dueño / almacenero (Juan) administra y opera el negocio	R1	SPEC/preamble	ACT-001
+D1-BUA-02	business_context	Business units & actors	Operador de relevo cónyuge o hermano	R1	SPEC/preamble	ACT-002
+D1-BUA-03	business_context	Business units & actors	Clientes / vecinos compradores y deudores de fiado	R1	SPEC/preamble	ACT-003
+D1-BUA-04	business_context	Business units & actors	Proveedor / distribuidor actor de negocio, no usa la app	R1	SPEC/preamble	ACT-004
+D1-BR-01	business_context	Business roles	Administrador del negocio decide compras, precios y a quién se fía	R1	SPEC/preamble	PERF-001
+D1-BR-02	business_context	Business roles	Vendedor / cajero	R1	SPEC/preamble	PERF-002
+D1-BR-03	business_context	Business roles	Cobrador de fiados	R1	SPEC/preamble	PERF-003
+D1-BR-04	business_context	Business roles	Comprador / abastecedor	R1	SPEC/preamble	PERF-004
+D1-BO-01	business_context	Business objects	Venta diaria monto del día	R1	SPEC/entities	ENT-001
+D1-BO-02	business_context	Business objects	Fiado / cuenta por cobrar	R1	SPEC/entities	ENT-002
+D1-BO-03	business_context	Business objects	Abono / pago de deuda	R1	SPEC/entities	ENT-003
+D1-BO-04	business_context	Business objects	Factura / orden de compra	R1	SPEC/entities	ENT-004
+D1-BO-05	business_context	Business objects	Flujo de caja diario	R1	SPEC/entities	ENT-005
+D1-BO-06	business_context	Business objects	Utilidad simple ventas − compras	R1	SPEC/entities	ENT-006
+D1-BO-07	business_context	Business objects	Ficha del cliente / vecino deudor identificación y contacto	R1	SPEC/entities	ENT-007
+D1-BP-01	business_context	Business processes	Ciclo de ventas diarias	R2	SPEC/user-stories	US-001
+D1-BP-02	business_context	Business processes	Otorgar y cobrar un fiado registrar → abonar → saldar	R2	SPEC/user-stories	US-002
+D1-BP-03	business_context	Business processes	Gestión de compras y pagos OC → recepción → factura → pago	R2	SPEC/user-stories	US-003
+D1-BP-04	business_context	Business processes	Cierre / cuadratura de caja	R2	SPEC/user-stories	US-004
+D1-BF-01	business_context	Business functions	Gestión de deudores cartera de vecinos y política de crédito	R1	SPEC/user-stories	EP-001
+D1-BF-02	business_context	Business functions	Gestión de proveedores	R1	SPEC/user-stories	EP-002
+D1-BF-03	business_context	Business functions	Administración de precios	R1	SPEC/user-stories	EP-003
+D1-BIE-01	business_context	Business infrastructure & equipment	Smartphone del dueño (Android)	R6	SPEC/assumptions + PLAN/technical-context	AS-BCC-001
+D1-BIE-02	business_context	Business infrastructure & equipment	POS del local (preliminar)	R7	SPEC/assumptions	AS-BCC-002
+D1-BIE-03	business_context	Business infrastructure & equipment	Cuaderno de fiados herramienta a reemplazar	R7	SPEC/assumptions	AS-BCC-003
+D1-BIE-04	business_context	Business infrastructure & equipment	Conexión a internet móvil	R7	SPEC/assumptions	AS-BCC-004
+D1-BL-01	business_context	Business locations	Barrio residencial, Chile una sola ubicación; local a pie de calle	R7	SPEC/assumptions	AS-BCC-005
+D1-BFC-01	business_context	Business facilities	Mostrador de atención / caja	R7	SPEC/assumptions	AS-BCC-006
+D1-BFC-02	business_context	Business facilities	Trastienda fuera de alcance	R7	SPEC/assumptions	AS-BCC-007
+D1-SFA-01	business_context	System's functional areas	Control financiero ingresos vs. egresos, caja, utilidad	R1	SPEC/preamble	FA-001
+D1-SFA-02	business_context	System's functional areas	Gestión de crédito y cobranza	R1	SPEC/preamble	FA-002
+D1-SFA-03	business_context	System's functional areas	Visibilidad analítica / reportería	R1	SPEC/preamble	FA-003

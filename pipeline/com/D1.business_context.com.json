@@ -1,0 +1,280 @@
+{
+  "source": "docs/Tableros_7Cs_AlmacenConectado_v2.2.pdf#p1",
+  "delivery_id": "D1",
+  "canvas": "business_context",
+  "instance": null,
+  "template": "7Cs v1.1, June 2026",
+  "header": {
+    "system": "Almacén Conectado (v2 · foco financiero y de crédito)",
+    "organization": "Grupo 3 · Taller de Software · Otoño 2026",
+    "canvas": "Business Context",
+    "version": "2.2",
+    "date": "Agosto 2026"
+  },
+  "sections": [
+    {
+      "name": "Business products & services",
+      "stickies": [
+        {
+          "id": "D1-BPS-01",
+          "text": "Venta de abarrotes al detalle productos de consumo diario a vecinos del barrio",
+          "bbox": [16, 128, 220, 180],
+          "parent": null
+        },
+        {
+          "id": "D1-BPS-02",
+          "text": "Fiado (crédito informal) otorgamiento de crédito a clientes recurrentes, como servicio al vecino",
+          "bbox": [226, 128, 430, 180],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Business units & actors",
+      "stickies": [
+        {
+          "id": "D1-BUA-01",
+          "text": "Dueño / almacenero (Juan) administra y opera el negocio",
+          "bbox": [16, 255, 187, 296],
+          "parent": null
+        },
+        {
+          "id": "D1-BUA-02",
+          "text": "Operador de relevo cónyuge o hermano",
+          "bbox": [193, 255, 320, 296],
+          "parent": null
+        },
+        {
+          "id": "D1-BUA-03",
+          "text": "Clientes / vecinos compradores y deudores de fiado",
+          "bbox": [326, 255, 496, 296],
+          "parent": null
+        },
+        {
+          "id": "D1-BUA-04",
+          "text": "Proveedor / distribuidor actor de negocio, no usa la app",
+          "bbox": [502, 255, 665, 296],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Business roles",
+      "stickies": [
+        {
+          "id": "D1-BR-01",
+          "text": "Administrador del negocio decide compras, precios y a quién se fía",
+          "bbox": [835, 255, 1035, 296],
+          "parent": null
+        },
+        {
+          "id": "D1-BR-02",
+          "text": "Vendedor / cajero",
+          "bbox": [1041, 255, 1160, 293],
+          "parent": null
+        },
+        {
+          "id": "D1-BR-03",
+          "text": "Cobrador de fiados",
+          "bbox": [1166, 255, 1292, 293],
+          "parent": null
+        },
+        {
+          "id": "D1-BR-04",
+          "text": "Comprador / abastecedor",
+          "bbox": [1298, 255, 1465, 293],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Business objects",
+      "stickies": [
+        {
+          "id": "D1-BO-01",
+          "text": "Venta diaria monto del día",
+          "bbox": [16, 392, 102, 432],
+          "parent": null
+        },
+        {
+          "id": "D1-BO-02",
+          "text": "Fiado / cuenta por cobrar",
+          "bbox": [108, 392, 262, 430],
+          "parent": null
+        },
+        {
+          "id": "D1-BO-03",
+          "text": "Abono / pago de deuda",
+          "bbox": [268, 392, 432, 430],
+          "parent": null
+        },
+        {
+          "id": "D1-BO-04",
+          "text": "Factura / orden de compra",
+          "bbox": [438, 392, 596, 430],
+          "parent": null
+        },
+        {
+          "id": "D1-BO-05",
+          "text": "Flujo de caja diario",
+          "bbox": [602, 392, 736, 430],
+          "parent": null
+        },
+        {
+          "id": "D1-BO-06",
+          "text": "Utilidad simple ventas − compras",
+          "bbox": [16, 440, 120, 481],
+          "parent": null
+        },
+        {
+          "id": "D1-BO-07",
+          "text": "Ficha del cliente / vecino deudor identificación y contacto",
+          "bbox": [126, 440, 330, 481],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Business processes",
+      "stickies": [
+        {
+          "id": "D1-BP-01",
+          "text": "Ciclo de ventas diarias",
+          "bbox": [835, 392, 985, 430],
+          "parent": null
+        },
+        {
+          "id": "D1-BP-02",
+          "text": "Otorgar y cobrar un fiado registrar → abonar → saldar",
+          "bbox": [991, 392, 1150, 432],
+          "parent": null
+        },
+        {
+          "id": "D1-BP-03",
+          "text": "Gestión de compras y pagos OC → recepción → factura → pago",
+          "bbox": [1156, 392, 1340, 432],
+          "parent": null
+        },
+        {
+          "id": "D1-BP-04",
+          "text": "Cierre / cuadratura de caja",
+          "bbox": [1346, 392, 1513, 430],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Business functions",
+      "stickies": [
+        {
+          "id": "D1-BF-01",
+          "text": "Gestión de deudores cartera de vecinos y política de crédito",
+          "bbox": [835, 528, 1027, 568],
+          "parent": null
+        },
+        {
+          "id": "D1-BF-02",
+          "text": "Gestión de proveedores",
+          "bbox": [1033, 528, 1190, 566],
+          "parent": null
+        },
+        {
+          "id": "D1-BF-03",
+          "text": "Administración de precios",
+          "bbox": [1196, 528, 1362, 566],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Business infrastructure & equipment",
+      "stickies": [
+        {
+          "id": "D1-BIE-01",
+          "text": "Smartphone del dueño (Android)",
+          "bbox": [16, 670, 220, 710],
+          "parent": null
+        },
+        {
+          "id": "D1-BIE-02",
+          "text": "POS del local (preliminar)",
+          "bbox": [226, 670, 390, 708],
+          "parent": null
+        },
+        {
+          "id": "D1-BIE-03",
+          "text": "Cuaderno de fiados herramienta a reemplazar",
+          "bbox": [396, 670, 530, 710],
+          "parent": null
+        },
+        {
+          "id": "D1-BIE-04",
+          "text": "Conexión a internet móvil",
+          "bbox": [536, 670, 704, 708],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Business locations",
+      "stickies": [
+        {
+          "id": "D1-BL-01",
+          "text": "Barrio residencial, Chile una sola ubicación; local a pie de calle",
+          "bbox": [16, 788, 208, 828],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Business facilities",
+      "stickies": [
+        {
+          "id": "D1-BFC-01",
+          "text": "Mostrador de atención / caja",
+          "bbox": [835, 788, 1015, 826],
+          "parent": null
+        },
+        {
+          "id": "D1-BFC-02",
+          "text": "Trastienda fuera de alcance",
+          "bbox": [1021, 788, 1117, 828],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "System's functional areas",
+      "stickies": [
+        {
+          "id": "D1-SFA-01",
+          "text": "Control financiero ingresos vs. egresos, caja, utilidad",
+          "bbox": [16, 906, 190, 946],
+          "parent": null
+        },
+        {
+          "id": "D1-SFA-02",
+          "text": "Gestión de crédito y cobranza",
+          "bbox": [196, 906, 385, 944],
+          "parent": null
+        },
+        {
+          "id": "D1-SFA-03",
+          "text": "Visibilidad analítica / reportería",
+          "bbox": [391, 906, 588, 944],
+          "parent": null
+        }
+      ]
+    }
+  ],
+  "empty_sections": [],
+  "unreadable": [],
+  "notes": [
+    "Página resuelta desde pipeline/com/D1.indice.json: p1 → business_context. El título impreso confirma el ruteo.",
+    "El pie dice literalmente 'plantilla 7Cs v1.1, June 2026'; difiere de la cadena esperada '7Cs v1.1 June 2026' solo por una coma. Se asume la misma plantilla y se aplica el vocabulario cerrado.",
+    "Cada post-it de este tablero trae una línea en negrita y, en la mayoría de los casos, una segunda línea de letra chica dentro del MISMO rectángulo. Ambas líneas van en un único 'text', colapsadas a espacio, según §2 del contrato. No son dos post-its.",
+    "Los bbox son estimados por lectura visual sobre la página renderizada a aproximadamente 1647×1029 px. Sirven para localizar el post-it en el tablero, no como medición exacta; si aguas abajo se necesita precisión de píxel, hay que reextraer desde un PNG de resolución conocida.",
+    "No se observaron agrupadores (rectángulos con rótulo suelto) en ninguna sección, incluida 'Business units & actors', donde son frecuentes. Todos los stickies llevan parent null.",
+    "Las diez secciones del vocabulario están poblados; empty_sections queda vacío."
+  ]
+}

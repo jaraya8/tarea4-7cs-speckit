@@ -1,0 +1,284 @@
+{
+  "source": "docs/Tableros_7Cs_AlmacenConectado_v2.2.pdf#p6",
+  "delivery_id": "D1",
+  "canvas": "functional",
+  "instance": "fiados-cobranza",
+  "template": "7Cs v1.1, June 2026",
+  "header": {
+    "system": "Almacén Conectado (v2 · foco financiero y de crédito)",
+    "organization": "Grupo 3 · Taller de Software · Otoño 2026",
+    "canvas": "Functional — Comp. Fiados y Cobranza",
+    "version": "2.2",
+    "date": "Agosto 2026"
+  },
+  "sections": [
+    {
+      "name": "Bundles & components",
+      "stickies": [
+        {
+          "id": "D1-fiados-cobranza-BC-01",
+          "text": "Gestor de cuentas de fiado",
+          "bbox": [16, 130, 190, 156],
+          "parent": null
+        },
+        {
+          "id": "D1-fiados-cobranza-BC-02",
+          "text": "Gestor de abonos / pagos",
+          "bbox": [16, 165, 178, 191],
+          "parent": null
+        },
+        {
+          "id": "D1-fiados-cobranza-BC-03",
+          "text": "Generador de recordatorios",
+          "bbox": [16, 199, 195, 225],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Constraints",
+      "stickies": [
+        {
+          "id": "D1-fiados-cobranza-CON-01",
+          "text": "Máximo 3 toques; tono amable",
+          "bbox": [16, 625, 211, 651],
+          "parent": null
+        },
+        {
+          "id": "D1-fiados-cobranza-CON-02",
+          "text": "Requiere conectividad sin modo offline",
+          "bbox": [16, 661, 161, 700],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "User inputs",
+      "stickies": [
+        {
+          "id": "D1-fiados-cobranza-UIN-01",
+          "text": "No aplica — componente de backend",
+          "bbox": [278, 130, 499, 155],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "UI-processing inputs",
+      "stickies": [
+        {
+          "id": "D1-fiados-cobranza-UPI-01",
+          "text": "No aplica — validación y búsqueda de vecino en el frontend",
+          "bbox": [278, 290, 530, 327],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "API inputs",
+      "stickies": [
+        {
+          "id": "D1-fiados-cobranza-AIN-01",
+          "text": "Registrar fiado vecino + monto (desde el frontend)",
+          "bbox": [278, 415, 458, 453],
+          "parent": null
+        },
+        {
+          "id": "D1-fiados-cobranza-AIN-02",
+          "text": "Registrar abono / pago",
+          "bbox": [464, 415, 610, 447],
+          "parent": null
+        },
+        {
+          "id": "D1-fiados-cobranza-AIN-03",
+          "text": "Gatillar recordatorio de cobro",
+          "bbox": [278, 463, 466, 489],
+          "parent": null
+        },
+        {
+          "id": "D1-fiados-cobranza-AIN-04",
+          "text": "Consultar saldo e historial de un vecino",
+          "bbox": [278, 499, 484, 537],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Data imports",
+      "stickies": [
+        {
+          "id": "D1-fiados-cobranza-DIM-01",
+          "text": "No aplica — el fiado nace solo del formulario de fiado (ver 1.2)",
+          "bbox": [278, 625, 530, 663],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Event handlers",
+      "stickies": [
+        {
+          "id": "D1-fiados-cobranza-EH-01",
+          "text": "Al registrar fiado crea/actualiza la cuenta",
+          "bbox": [278, 757, 405, 795],
+          "parent": null
+        },
+        {
+          "id": "D1-fiados-cobranza-EH-02",
+          "text": "Al registrar abono recalcula el saldo",
+          "bbox": [411, 757, 532, 795],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Data objects",
+      "stickies": [
+        {
+          "id": "D1-fiados-cobranza-DO-01",
+          "text": "Cuenta de Fiado vecino, saldo, historial",
+          "bbox": [663, 130, 777, 170],
+          "parent": null
+        },
+        {
+          "id": "D1-fiados-cobranza-DO-02",
+          "text": "Movimiento de deuda / Abono",
+          "bbox": [783, 130, 975, 163],
+          "parent": null
+        },
+        {
+          "id": "D1-fiados-cobranza-DO-03",
+          "text": "Vecino / Cliente identificación y contacto",
+          "bbox": [663, 179, 789, 219],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "User visualizations, reports & notifications",
+      "stickies": [
+        {
+          "id": "D1-fiados-cobranza-UVR-01",
+          "text": "Consulta de cuenta por vecino",
+          "bbox": [1008, 130, 1203, 156],
+          "parent": null
+        },
+        {
+          "id": "D1-fiados-cobranza-UVR-02",
+          "text": "Listado de deudores por antigüedad",
+          "bbox": [1008, 166, 1213, 205],
+          "parent": null
+        },
+        {
+          "id": "D1-fiados-cobranza-UVR-03",
+          "text": "Recordatorio de cobro mensaje listo para WhatsApp",
+          "bbox": [1008, 215, 1157, 254],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "UI-processing outputs",
+      "stickies": [
+        {
+          "id": "D1-fiados-cobranza-UPO-01",
+          "text": "Saldo actualizado datos para refresco en pantalla",
+          "bbox": [1008, 290, 1168, 329],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "API outputs",
+      "stickies": [
+        {
+          "id": "D1-fiados-cobranza-AOUT-01",
+          "text": "Saldo e historial (JSON)",
+          "bbox": [1008, 415, 1166, 441],
+          "parent": null
+        },
+        {
+          "id": "D1-fiados-cobranza-AOUT-02",
+          "text": "Mensaje de cobro hacia WhatsApp command al comp. Notificaciones",
+          "bbox": [1008, 450, 1213, 502],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Data exports",
+      "stickies": [
+        {
+          "id": "D1-fiados-cobranza-DEX-01",
+          "text": "No aplica",
+          "bbox": [1008, 625, 1078, 650],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Event triggers",
+      "stickies": [
+        {
+          "id": "D1-fiados-cobranza-ET-01",
+          "text": "Deuda supera N días sugiere enviar recordatorio",
+          "bbox": [1008, 760, 1148, 798],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Helpers",
+      "stickies": [
+        {
+          "id": "D1-fiados-cobranza-HLP-01",
+          "text": "Formateador de mensaje de cobro",
+          "bbox": [278, 893, 483, 932],
+          "parent": null
+        },
+        {
+          "id": "D1-fiados-cobranza-HLP-02",
+          "text": "Cálculo de antigüedad de deuda",
+          "bbox": [489, 893, 691, 926],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "stickies": [
+        {
+          "id": "D1-fiados-cobranza-JOB-01",
+          "text": "Barrido diario de deudas vencidas (preliminar)",
+          "bbox": [1008, 893, 1213, 932],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Technology stack",
+      "stickies": [
+        {
+          "id": "D1-fiados-cobranza-TST-01",
+          "text": "Mismo stack del bundle API Backend (6.1)",
+          "bbox": [1391, 130, 1590, 170],
+          "parent": null
+        }
+      ]
+    }
+  ],
+  "empty_sections": [],
+  "unreadable": [],
+  "notes": [
+    "Página resuelta desde pipeline/com/D1.indice.json: p6 → functional. El título impreso confirma el ruteo. Es 2 de los 3 Functional Canvas de la entrega; se procesó como corrida propia, sin fusionar con las otras dos.",
+    "Instancia resuelta por la regla 3 (campo Canvas de la cabecera): 'Functional — Comp. Fiados y Cobranza' → tag 'fiados-cobranza', normalizado a minúsculas y guiones.",
+    "RÓTULO, resuelto: la sección de la columna derecha está impresa como 'Technology stack (preliminar)', no como 'Technology stack' del vocabulario cerrado. Se registró con el literal del vocabulario. Consultado el 2026-08-04, el usuario respondió declarando el stack (backend Node, frontend TypeScript), de donde se lee que '(preliminar)' calificaba el estado de las decisiones y no la identidad de la sección. Se mantiene el rótulo del vocabulario y no se reextrae. Misma resolución que en D1.functional.api-backend.com.json.",
+    "DECISIÓN DE STACK aportada por el usuario el 2026-08-04, NO leída del tablero: backend en Node y frontend en TypeScript. El único sticky de esta sección remite al stack del bundle API Backend (6.1), así que la decisión se hereda por esa vía. No se modificó ningún texto de sticky en este COM.",
+    "La cabecera trae, además de los cinco campos, una anotación en cursiva a la derecha: 'Refinamiento del componente complejo del bundle API Backend (6.1)'. No es ninguno de los cinco campos del esquema y no se registró en 'header'; queda acá como procedencia. Es el dato que declara que este canvas NO describe un bundle hermano del de p5, sino un componente suyo.",
+    "Cuatro celdas traen un recuadro de borde discontinuo en cursiva cuyo texto empieza por 'No aplica': 'User inputs', 'UI-processing inputs', 'Data imports' y 'Data exports'. Se registran como stickies con su texto literal, no como empty_sections, según §6 del contrato. En consecuencia empty_sections queda vacío y 4 de los 29 stickies son declaraciones de que no hay contenido.",
+    "Los cinco pares entrada/salida se asignaron por posición horizontal respecto de la columna 'Data objects' (x≈655-990): entradas x≈270-648, salidas x≈998-1376.",
+    "Cada post-it trae una línea en negrita y, en varios casos, una segunda línea de letra chica dentro del MISMO rectángulo. Ambas van en un único 'text', colapsadas a espacio, según §2 del contrato.",
+    "Los bbox son estimados por lectura visual sobre la página renderizada a aproximadamente 1647×1029 px. Localizan el post-it; no son medición exacta.",
+    "No se observaron agrupadores (rectángulos con rótulo suelto). Todos los stickies llevan parent null."
+  ]
+}

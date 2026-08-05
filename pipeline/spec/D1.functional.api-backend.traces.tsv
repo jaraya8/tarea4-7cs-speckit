@@ -1,0 +1,39 @@
+post_it_id	canvas	seccion	texto	regla	destino	id_req
+D1-api-backend-BC-01	functional/api-backend	Bundles & components	Fiados / Cobranza componente complejo → 6.2	R1	PLAN/structure	ST-API-001
+D1-api-backend-BC-02	functional/api-backend	Bundles & components	Caja y Finanzas componente complejo → 6.3	R1	PLAN/structure	ST-API-002
+D1-api-backend-BC-03	functional/api-backend	Bundles & components	Notificaciones despacho de recordatorios y alertas	R1	PLAN/structure	ST-API-003
+D1-api-backend-BC-04	functional/api-backend	Bundles & components	Integración POS (preliminar)	R1	PLAN/structure	ST-API-004
+D1-api-backend-CON-01	functional/api-backend	Constraints	Requiere conectividad sin modo offline	R7	PLAN/technical-context	TC-API-001
+D1-api-backend-CON-02	functional/api-backend	Constraints	Sin jerga contable en las salidas	R7	PLAN/technical-context	TC-API-002
+D1-api-backend-UIN-01	functional/api-backend	User inputs	No aplica — el usuario interactúa con el frontend	R7	SPEC/assumptions	AS-API-001
+D1-api-backend-UPI-01	functional/api-backend	UI-processing inputs	No aplica	R7	SPEC/assumptions	AS-API-002
+D1-api-backend-AIN-01	functional/api-backend	API inputs	API command para el frontend venta diaria, fiado, abono, factura/OC, ajuste de caja	R3	SPEC/fr	FR-API-001
+D1-api-backend-AIN-02	functional/api-backend	API inputs	API query para el frontend saldos, historiales, métricas	R3	SPEC/fr	FR-API-002
+D1-api-backend-AIN-03	functional/api-backend	API inputs	Webhook de importación POS (preliminar)	R3	SPEC/fr	FR-API-003
+D1-api-backend-DIM-01	functional/api-backend	Data imports	No aplica — salvo variante “archivo POS” (pendiente)	R7	SPEC/assumptions	AS-API-003
+D1-api-backend-EH-01	functional/api-backend	Event handlers	Al registrar fiado / abono actualiza cuenta y saldo	R2	SPEC/fr	FR-API-004
+D1-api-backend-EH-02	functional/api-backend	Event handlers	Al cierre de jornada consolida la caja	R2	SPEC/fr	FR-API-005
+D1-api-backend-DO-01	functional/api-backend	Data objects	Cuenta de Fiado	R1	SPEC/entities	ENT-API-001
+D1-api-backend-DO-02	functional/api-backend	Data objects	Movimiento de deuda / Abono	R1	SPEC/entities	ENT-API-002
+D1-api-backend-DO-03	functional/api-backend	Data objects	Vecino / Cliente	R1	SPEC/entities	ENT-API-003
+D1-api-backend-DO-04	functional/api-backend	Data objects	Venta Diaria	R1	SPEC/entities	ENT-API-004
+D1-api-backend-DO-05	functional/api-backend	Data objects	Documento de Egreso	R1	SPEC/entities	ENT-API-005
+D1-api-backend-DO-06	functional/api-backend	Data objects	Movimiento de Caja	R1	SPEC/entities	ENT-API-006
+D1-api-backend-DO-07	functional/api-backend	Data objects	Utilidad simple	R1	SPEC/entities	ENT-API-007
+D1-api-backend-UVR-01	functional/api-backend	User visualizations, reports & notifications	Tableros de flujo de caja y utilidad simple	R2	SPEC/fr	FR-API-006
+D1-api-backend-UVR-02	functional/api-backend	User visualizations, reports & notifications	Consulta por vecino y listado de deudores	R2	SPEC/fr	FR-API-007
+D1-api-backend-UVR-03	functional/api-backend	User visualizations, reports & notifications	Recordatorio de cobro (WhatsApp) y alertas al dueño	R-T	SPEC/fr + PLAN/technical-context	FR-API-008
+D1-api-backend-UPO-01	functional/api-backend	UI-processing outputs	Datos para refresco de pantalla saldos, totales y gráficos simples	R2	SPEC/fr	FR-API-009
+D1-api-backend-AOUT-01	functional/api-backend	API outputs	Respuestas API (JSON) al frontend	R3	SPEC/fr	FR-API-010
+D1-api-backend-AOUT-02	functional/api-backend	API outputs	Command API a WhatsApp envío del mensaje de cobro	R-T	SPEC/fr + PLAN/technical-context	FR-API-011
+D1-api-backend-AOUT-03	functional/api-backend	API outputs	Push al dispositivo	R3	SPEC/fr	FR-API-012
+D1-api-backend-DEX-01	functional/api-backend	Data exports	Exportar resumen financiero (opcional)	R3	SPEC/fr	FR-API-013
+D1-api-backend-ET-01	functional/api-backend	Event triggers	Deuda supera N días	R2	SPEC/fr + SPEC/edge-cases	FR-API-014|EC-API-001
+D1-api-backend-ET-02	functional/api-backend	Event triggers	Fin de jornada	R2	SPEC/fr + SPEC/edge-cases	FR-API-015|EC-API-002
+D1-api-backend-HLP-01	functional/api-backend	Helpers	Ver canvases por componente (6.2 y 6.3)	R7	PLAN/structure	ST-API-005
+D1-api-backend-JOB-01	functional/api-backend	Jobs	Barrido diario de deudas vencidas (preliminar)	R4	SPEC/fr	FR-API-016
+D1-api-backend-JOB-02	functional/api-backend	Jobs	Cierre de caja nocturno programado	R4	SPEC/fr	FR-API-017
+D1-api-backend-TST-01	functional/api-backend	Technology stack	Backend: Node.js	R6	PLAN/technical-context	TC-API-003
+D1-api-backend-TST-02	functional/api-backend	Technology stack	DB: PostgreSQL	R6	PLAN/technical-context	TC-API-004
+D1-api-backend-TST-03	functional/api-backend	Technology stack	Mensajería: WhatsApp API / wa.me	R6	PLAN/technical-context	TC-API-005
+D1-api-backend-TST-04	functional/api-backend	Technology stack	API REST	R6	PLAN/technical-context	TC-API-006

@@ -1,0 +1,29 @@
+post_it_id	canvas	seccion	texto	regla	destino	id_req
+D1-caja-finanzas-BC-01	functional/caja-finanzas	Bundles & components	Registro de ingresos ventas diarias	R1	PLAN/structure	ST-API-009
+D1-caja-finanzas-BC-02	functional/caja-finanzas	Bundles & components	Registro de egresos facturas / OC	R1	PLAN/structure	ST-API-010
+D1-caja-finanzas-BC-03	functional/caja-finanzas	Bundles & components	Calculador de flujo y utilidad simple	R1	PLAN/structure	ST-API-011
+D1-caja-finanzas-BC-04	functional/caja-finanzas	Bundles & components	Cierre de caja	R1	PLAN/structure	ST-API-012
+D1-caja-finanzas-CON-01	functional/caja-finanzas	Constraints	Sin jerga contable	R7	PLAN/technical-context	TC-API-010
+D1-caja-finanzas-CON-02	functional/caja-finanzas	Constraints	Visualizaciones comprensibles sin conocimiento contable	R7	PLAN/technical-context	TC-API-011
+D1-caja-finanzas-UIN-01	functional/caja-finanzas	User inputs	No aplica — componente de backend	R7	SPEC/assumptions	AS-API-008
+D1-caja-finanzas-UPI-01	functional/caja-finanzas	UI-processing inputs	No aplica — validación de montos y fechas en el frontend	R7	SPEC/assumptions	AS-API-009
+D1-caja-finanzas-AIN-01	functional/caja-finanzas	API inputs	Ingreso consolidado de ventas del día	R3	SPEC/fr	FR-API-034
+D1-caja-finanzas-AIN-02	functional/caja-finanzas	API inputs	Registro de factura / orden de compra	R3	SPEC/fr	FR-API-035
+D1-caja-finanzas-AIN-03	functional/caja-finanzas	API inputs	Ajuste manual de caja	R3	SPEC/fr	FR-API-036
+D1-caja-finanzas-AIN-04	functional/caja-finanzas	API inputs	Importación de ventas desde POS (preliminar) vía Integración POS	R3	SPEC/fr	FR-API-037
+D1-caja-finanzas-DIM-01	functional/caja-finanzas	Data imports	No aplica — salvo variante “archivo POS” (pendiente)	R7	SPEC/assumptions	AS-API-010
+D1-caja-finanzas-EH-01	functional/caja-finanzas	Event handlers	Al cierre de jornada consolida la caja	R2	SPEC/fr	FR-API-038
+D1-caja-finanzas-DO-01	functional/caja-finanzas	Data objects	Venta Diaria monto, fecha	R1	SPEC/entities	ENT-API-011
+D1-caja-finanzas-DO-02	functional/caja-finanzas	Data objects	Documento de Egreso factura / orden de compra	R1	SPEC/entities	ENT-API-012
+D1-caja-finanzas-DO-03	functional/caja-finanzas	Data objects	Movimiento de Caja	R1	SPEC/entities	ENT-API-013
+D1-caja-finanzas-DO-04	functional/caja-finanzas	Data objects	Utilidad simple ventas − compras	R1	SPEC/entities	ENT-API-014
+D1-caja-finanzas-UVR-01	functional/caja-finanzas	User visualizations, reports & notifications	Resumen de flujo de caja diario	R2	SPEC/fr	FR-API-039
+D1-caja-finanzas-UVR-02	functional/caja-finanzas	User visualizations, reports & notifications	Tablero financiero de utilidad simple	R2	SPEC/fr	FR-API-040
+D1-caja-finanzas-UPO-01	functional/caja-finanzas	UI-processing outputs	Gráficos simples y totales datos para visualización	R2	SPEC/fr	FR-API-041
+D1-caja-finanzas-AOUT-01	functional/caja-finanzas	API outputs	Métricas financieras (JSON)	R3	SPEC/fr	FR-API-042
+D1-caja-finanzas-DEX-01	functional/caja-finanzas	Data exports	Exportar resumen (opcional)	R3	SPEC/fr	FR-API-043
+D1-caja-finanzas-ET-01	functional/caja-finanzas	Event triggers	Fin de jornada gatilla cierre de caja automatizado	R2	SPEC/fr + SPEC/edge-cases	FR-API-044|EC-API-004
+D1-caja-finanzas-HLP-01	functional/caja-finanzas	Helpers	Cálculo de utilidad simple	R2	SPEC/fr	FR-API-045
+D1-caja-finanzas-HLP-02	functional/caja-finanzas	Helpers	Agregador diario / semanal	R2	SPEC/fr	FR-API-046
+D1-caja-finanzas-JOB-01	functional/caja-finanzas	Jobs	Cierre de caja nocturno programado	R4	SPEC/fr	FR-API-047
+D1-caja-finanzas-TST-01	functional/caja-finanzas	Technology stack	Mismo stack del bundle API Backend (6.1)	R6	PLAN/technical-context	TC-API-012

@@ -1,0 +1,23 @@
+post_it_id	canvas	seccion	texto	regla	destino	id_req
+D1-FIN-01	structural	Data input interfaces to frontend bundles	Formularios del System Context venta diaria, fiado, abono, factura/OC	R3	PLAN/technical-context	TC-STR-001
+D1-FIN-02	structural	Data input interfaces to frontend bundles	Respuestas del backend vía API REST	R6	PLAN/technical-context	TC-STR-002
+D1-FE-01	structural	Frontend bundles	Web App móvil (UI) módulos Ventas/Ingresos, Fiados/Cobranza, Compras/Egresos y Reportes	R6	PLAN/structure	ST-STR-001
+D1-FOUT-01	structural	Data output interfaces from frontend bundles	Tableros y consultas flujo de caja, utilidad simple, cuenta por vecino, alertas	R3	PLAN/technical-context	TC-STR-003
+D1-FOUT-02	structural	Data output interfaces from frontend bundles	Llamadas API al backend	R3	PLAN/technical-context	TC-STR-004
+D1-FOUT-03	structural	Data output interfaces from frontend bundles	Enlace a WhatsApp redirect wa.me para el recordatorio	R6	PLAN/technical-context	TC-STR-005
+D1-BIN-01	structural	Data input interfaces to backend bundles	API REST desde la app	R6	PLAN/technical-context	TC-STR-006
+D1-BIN-02	structural	Data input interfaces to backend bundles	Webhook / importación de POS (preliminar) atendida por el comp. Integración POS	R3	PLAN/technical-context	TC-STR-007
+D1-BE-01	structural	Backend bundles	API Backend (monolito modular) único bundle de backend · componentes: Fiados/Cobranza · Caja y Finanzas · Notificaciones · Integración POS (→ Functional)	R6	PLAN/structure	ST-STR-002
+D1-BOUT-01	structural	Data output interfaces from backend bundles	Respuestas API a la app	R3	PLAN/technical-context	TC-STR-008
+D1-BOUT-02	structural	Data output interfaces from backend bundles	Mensajes a WhatsApp vía API (comp. Notificaciones)	R6	PLAN/technical-context	TC-STR-009
+D1-BOUT-03	structural	Data output interfaces from backend bundles	Notificaciones push	R3	PLAN/technical-context	TC-STR-010
+D1-BOUT-04	structural	Data output interfaces from backend bundles	Consultas al repositorio	R3	PLAN/technical-context	TC-STR-011
+D1-RIN-01	structural	Data input interfaces to repository bundles	ORM / consultas SQL	R6	PLAN/technical-context	TC-STR-012
+D1-RE-01	structural	Repository bundles	Esquema de base de datos relacional ventas, compras, fiados, abonos, caja, vecinos	R6	PLAN/structure	ST-STR-003
+D1-ROUT-01	structural	Data output interfaces from repository bundles	ORM / consultas SQL	R6	PLAN/technical-context	TC-STR-013
+D1-PL-01	structural	Platform & Infrastructure bundles	Configuración integración WhatsApp (preliminar) WhatsApp Business API o enlace wa.me	R6	PLAN/structure	ST-STR-004
+D1-PL-02	structural	Platform & Infrastructure bundles	Configuración de notificaciones push (preliminar) p. ej. FCM	R6	PLAN/structure	ST-STR-005
+D1-DV-01	structural	Device bundles	No aplica — web app: no se instala ningún artefacto propio en el dispositivo	R7	PLAN/structure	ST-STR-006
+D1-CON-01	structural	Constraints	Requiere conectividad sin modo offline	R7	CONST/constraints + PLAN/technical-context	CN-STR-001
+D1-CON-02	structural	Constraints	Bajo costo y baja mantención	R7	CONST/constraints + PLAN/technical-context	CN-STR-002
+D1-CON-03	structural	Constraints	Web app principio “móvil primero, móvil único”	R6	CONST/constraints + PLAN/technical-context	CN-STR-003

@@ -1,0 +1,24 @@
+{
+  "source": "docs/Tableros_7Cs_AlmacenConectado_v2.2.pdf",
+  "delivery_id": "D1",
+  "page_count": 8,
+  "pages": [
+    { "p": 1, "canvas": "business_context", "title_read": "Business Context Canvas" },
+    { "p": 2, "canvas": "architectural_context", "title_read": "Architectural Context Canvas" },
+    { "p": 3, "canvas": "system_context", "title_read": "System Context Canvas" },
+    { "p": 4, "canvas": "structural", "title_read": "Structural Canvas" },
+    { "p": 5, "canvas": "functional", "title_read": "Functional Canvas", "instance": "api-backend" },
+    { "p": 6, "canvas": "functional", "title_read": "Functional Canvas", "instance": "fiados-cobranza" },
+    { "p": 7, "canvas": "functional", "title_read": "Functional Canvas", "instance": "caja-finanzas" },
+    { "p": 8, "canvas": "deployment", "title_read": "Deployment Canvas" }
+  ],
+  "functional_count": 3,
+  "missing_canvases": [],
+  "notes": [
+    "Los cinco canvas únicos aparecen exactamente una vez. Ninguna página quedó fuera de alcance.",
+    "Tags de instancia derivados del campo Canvas de la cabecera, normalizados a minúsculas y guiones según la regla de 7cs-functional-extract. Literales leídos: p5 = 'Functional — Bundle API Backend' → api-backend; p6 = 'Functional — Comp. Fiados y Cobranza' → fiados-cobranza; p7 = 'Functional — Comp. Caja y Finanzas' → caja-finanzas.",
+    "Los tres Functional no son tres bundles hermanos: p5 es el bundle de backend y p6/p7 se declaran en su propia cabecera como refinamiento de componentes complejos de ese mismo bundle. El 7cs-functional-map tendrá que decidir si numera FR por bundle (un solo prefijo) o por componente; el índice no lo resuelve.",
+    "La entrega es 'v2.2' según la cabecera de cada tablero; el nombre del archivo coincide.",
+    "CONVENCIÓN DE ESTA CORRIDA: los COM de D1 admiten correcciones post-extracción por decisión humana, así que NO son copia literal del PDF en todos sus stickies. Cada COM afectado lleva una nota que empieza por 'CORRECCIÓN POST-EXTRACCIÓN' con el ID del sticky, el texto impreso en el tablero y el texto vigente. Al 2026-08-04 hay tres: D1-api-backend-TST-01 en el COM functional api-backend, y D1-RT-01 y D1-BND-01 en el COM deployment, todos por la decisión de stack (backend Node, frontend TypeScript). El PDF de origen no se modificó."
+  ]
+}

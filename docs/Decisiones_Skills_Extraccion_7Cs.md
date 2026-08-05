@@ -305,16 +305,43 @@ que es la ruta de descubrimiento de Claude Code. Se activan solos.
 El manual de operación —orden, verificaciones entre etapas, qué hacer cuando falla— está en
 [`Guia_Ejecucion_Pipeline_7Cs.md`](Guia_Ejecucion_Pipeline_7Cs.md).
 
-**Ninguno se ha ejecutado todavía.** Hasta que se corran, su calidad es una hipótesis.
+### Actualización del 4 de agosto de 2026 — se ejecutaron
+
+La afirmación original de esta sección era *"Ninguno se ha ejecutado todavía. Hasta que se
+corran, su calidad es una hipótesis."* Dejó de ser cierta: se corrió el pipeline contra la
+entrega **D1** (`docs/Tableros_7Cs_AlmacenConectado_v2.2.pdf`, no contra
+`docs/canvasv1/`), y se completaron **trece de los quince skills**: el ruteo, los seis
+`extract` —ocho corridas, porque el Functional se repite por bundle— y los seis `map`, otras
+ocho. **`spec-compose` y `spec-audit` siguen pendientes**, así que la etapa C sigue siendo
+una hipótesis.
+
+Resultado: 231 post-its extraídos y 231 trazas emitidas, **C = 1,00 verificada por
+máquina** al cierre de la etapa B, con 59 requisitos funcionales y 55 dudas.
+
+Los vocabularios y las geometrías **aguantaron**: `unreadable[]` quedó en cero en los ocho
+tableros y ninguna sección apareció con un rótulo fuera del vocabulario cerrado, salvo un
+`(preliminar)` agregado en `Technology stack`. Lo que no aguantó del todo es el contrato de
+**mapeo**: aparecieron cuatro vacíos y una advertencia mal calibrada.
+
+**El detalle completo está en
+[`Hallazgos_Primera_Corrida_D1.md`](Hallazgos_Primera_Corrida_D1.md)**, que registra lo que
+la corrida enseñó sobre los skills y las decisiones transversales que se tomaron durante la
+ejecución. El más importante de los hallazgos: **una celda que declara ausencia —"No aplica"—
+no tiene destino en la tabla de mapeo**, y son 19 de los 231 post-its de esta entrega. La
+etapa de extracción sí previó el caso (§6 de este documento); la de mapeo no.
 
 Pendiente inmediato, en este orden:
 
-1. Correr los seis `extract` contra `docs/canvasv1/` y emitir los COM reales — única forma
-   de saber si los vocabularios y las geometrías aguantan en la práctica.
-2. Correr los seis `map` sobre esos COM, componer y auditar. La métrica que importa no es
-   que el pipeline termine, sino **C = 1,00 con T = 0**.
+1. ~~Correr los seis `extract`~~ y ~~los seis `map`~~. Hecho para D1; ver el documento de
+   hallazgos.
+2. Correr `spec-compose` y `spec-audit`. La métrica que importa no es que el pipeline
+   termine, sino **C = 1,00 con T = 0**. C ya está verificada por fragmento.
 3. Comparar el resultado contra un inventario de post-its hecho a mano, al menos en dos
-   tableros. Sin ese contraste, la cobertura mide consistencia interna, no fidelidad.
-4. Pegar los prompts en Spec Kit y verificar que `/speckit-analyze` no reporte
+   tableros. Sin ese contraste, la cobertura mide consistencia interna, no fidelidad. **Sigue
+   pendiente y es la verificación que falta**: los 231 post-its se contaron con el mismo
+   procedimiento que los extrajo.
+4. Aplicar al contrato de mapeo los arreglos que propone §2 del documento de hallazgos, o
+   registrar por qué no.
+5. Pegar los prompts en Spec Kit y verificar que `/speckit-analyze` no reporte
    inconsistencias atribuibles al mapeo. Si las reporta, son defectos de regla y se corrigen
    en la tabla del skill, no improvisando en el prompt.

@@ -1,0 +1,282 @@
+{
+  "source": "docs/Tableros_7Cs_AlmacenConectado_v2.2.pdf#p8",
+  "delivery_id": "D1",
+  "canvas": "deployment",
+  "instance": null,
+  "template": "7Cs v1.1, June 2026",
+  "header": {
+    "system": "Almacén Conectado (v2 · foco financiero y de crédito)",
+    "organization": "Grupo 3 · Taller de Software · Otoño 2026",
+    "canvas": "Deployment · Producción",
+    "version": "2.2",
+    "date": "Agosto 2026"
+  },
+  "sections": [
+    {
+      "name": "Environments",
+      "stickies": [
+        {
+          "id": "D1-ENV-01",
+          "text": "Desarrollo",
+          "bbox": [16, 158, 92, 184],
+          "parent": null
+        },
+        {
+          "id": "D1-ENV-02",
+          "text": "Pruebas",
+          "bbox": [98, 158, 167, 184],
+          "parent": null
+        },
+        {
+          "id": "D1-ENV-03",
+          "text": "Producción entorno descrito en este canvas",
+          "bbox": [16, 193, 180, 233],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Constraints",
+      "stickies": [
+        {
+          "id": "D1-CON-01",
+          "text": "Bajo costo, baja mantención",
+          "bbox": [16, 592, 196, 618],
+          "parent": null
+        },
+        {
+          "id": "D1-CON-02",
+          "text": "Requiere conectividad sin modo offline",
+          "bbox": [16, 626, 161, 666],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Bundles",
+      "stickies": [
+        {
+          "id": "D1-BND-01",
+          "text": "Front: web app React + TypeScript",
+          "bbox": [258, 158, 420, 197],
+          "parent": null
+        },
+        {
+          "id": "D1-BND-02",
+          "text": "API Backend (monolito modular) componentes no desplegables por separado",
+          "bbox": [426, 158, 630, 203],
+          "parent": null
+        },
+        {
+          "id": "D1-BND-03",
+          "text": "Esquema de base de datos",
+          "bbox": [636, 158, 808, 197],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Middleware",
+      "stickies": [
+        {
+          "id": "D1-MW-01",
+          "text": "PostgreSQL motor de BD: el bundle es el esquema, el motor es middleware",
+          "bbox": [258, 245, 468, 292],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Runtime",
+      "stickies": [
+        {
+          "id": "D1-RT-01",
+          "text": "Node.js",
+          "bbox": [258, 331, 370, 371],
+          "parent": null
+        },
+        {
+          "id": "D1-RT-02",
+          "text": "Browser runtime del frontend web",
+          "bbox": [376, 331, 508, 371],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Orchestration & scheduling",
+      "stickies": [
+        {
+          "id": "D1-ORC-01",
+          "text": "Scheduler / cron (preliminar) cierre de caja nocturno y barrido de deudas",
+          "bbox": [258, 418, 462, 465],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Container runtimes",
+      "stickies": [
+        {
+          "id": "D1-CRT-01",
+          "text": "Docker (preliminar)",
+          "bbox": [258, 505, 390, 531],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Operating systems",
+      "stickies": [
+        {
+          "id": "D1-OS-01",
+          "text": "Linux (servidor)",
+          "bbox": [258, 592, 370, 631],
+          "parent": null
+        },
+        {
+          "id": "D1-OS-02",
+          "text": "Android / iOS (smartphone) donde corre el browser",
+          "bbox": [376, 592, 548, 631],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Virtualization engines",
+      "stickies": [
+        {
+          "id": "D1-VE-01",
+          "text": "No se gestiona directamente — delegado al proveedor cloud (preliminar)",
+          "bbox": [262, 679, 510, 715],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Cloud abstractions",
+      "stickies": [
+        {
+          "id": "D1-CA-01",
+          "text": "PaaS / contenedores gestionados (preliminar) candidato: AWS Fargate",
+          "bbox": [258, 765, 458, 818],
+          "parent": null
+        },
+        {
+          "id": "D1-CA-02",
+          "text": "Base de datos gestionada (preliminar) candidato: Aurora / RDS PostgreSQL",
+          "bbox": [472, 765, 676, 818],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Hardware",
+      "stickies": [
+        {
+          "id": "D1-HW-01",
+          "text": "Smartphone del dueño / operador (cliente)",
+          "bbox": [258, 853, 466, 890],
+          "parent": null
+        },
+        {
+          "id": "D1-HW-02",
+          "text": "Infraestructura cloud del proveedor",
+          "bbox": [472, 853, 676, 890],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Locations",
+      "stickies": [
+        {
+          "id": "D1-LOC-01",
+          "text": "Local del almacén (cliente)",
+          "bbox": [258, 940, 430, 980],
+          "parent": null
+        },
+        {
+          "id": "D1-LOC-02",
+          "text": "Datacenter cloud, región Sudamérica candidata: São Paulo (preliminar)",
+          "bbox": [436, 940, 640, 990],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Networks",
+      "stickies": [
+        {
+          "id": "D1-NET-01",
+          "text": "Internet móvil (3G/4G/WiFi) conectividad requerida para operar",
+          "bbox": [1004, 158, 1180, 197],
+          "parent": null
+        },
+        {
+          "id": "D1-NET-02",
+          "text": "HTTPS / TLS todo el tráfico cifrado — dato financiero sensible",
+          "bbox": [1004, 207, 1206, 257],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Installation",
+      "stickies": [
+        {
+          "id": "D1-INS-01",
+          "text": "Cliente: sin instalación web app, se accede por browser",
+          "bbox": [1299, 158, 1463, 197],
+          "parent": null
+        },
+        {
+          "id": "D1-INS-02",
+          "text": "Servidor: despliegue por contenedores con CI/CD (preliminar)",
+          "bbox": [1299, 207, 1503, 260],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Operation",
+      "stickies": [
+        {
+          "id": "D1-OPE-01",
+          "text": "Monitoreo básico",
+          "bbox": [1299, 592, 1418, 631],
+          "parent": null
+        },
+        {
+          "id": "D1-OPE-02",
+          "text": "Respaldos automáticos de base de datos",
+          "bbox": [1424, 592, 1620, 631],
+          "parent": null
+        },
+        {
+          "id": "D1-OPE-03",
+          "text": "Escalado gestionado por el proveedor (preliminar)",
+          "bbox": [1299, 641, 1503, 681],
+          "parent": null
+        }
+      ]
+    }
+  ],
+  "empty_sections": [],
+  "unreadable": [],
+  "notes": [
+    "Página resuelta desde pipeline/com/D1.indice.json: p8 → deployment. El título impreso confirma el ruteo.",
+    "El pie dice literalmente 'plantilla 7Cs v1.1, June 2026'; difiere de la cadena esperada '7Cs v1.1 June 2026' solo por una coma. Se asume la misma plantilla y se aplica el vocabulario cerrado.",
+    "La cabecera trae, además de los cinco campos, una anotación en cursiva a la derecha: 'Bundles de backend y repositorio en producción · decisiones preliminares (candidato: AWS, proveedor no comprometido)'. No es ninguno de los cinco campos del esquema y no se registró en 'header'; queda acá como procedencia. El campo Canvas sí trae el entorno: 'Deployment · Producción'.",
+    "'Virtualization engines' trae un recuadro de borde discontinuo en cursiva: 'No se gestiona directamente — delegado al proveedor cloud (preliminar)'. Se registra como sticky con su texto literal, no como sección vacía, según §6 del contrato. Es la misma decisión aplicada a las celdas equivalentes de los COM de system_context, structural y functional, con la diferencia de que este texto no empieza por 'No aplica'.",
+    "Las diez capas centrales se anclaron al rótulo impreso que tienen encima, no a la proximidad vertical, por el riesgo de mezclar capas vecinas: se verificó en particular la frontera 'Runtime' / 'Container runtimes' y la frontera 'Virtualization engines' / 'Cloud abstractions'. Ningún post-it aparece desbordado hacia la capa de al lado.",
+    "'Networks' se extrajo como columna alta al costado (x≈996-1288), no como fila. Sus dos post-its están ambos en la parte superior, pero eso no los adscribe a ninguna capa en particular.",
+    "COTEJO PENDIENTE AGUAS ABAJO, no resuelto acá: esta sección 'Bundles' declara tres unidades desplegables (front, API Backend, esquema de base de datos), y el censo del Structural Canvas declaraba un bundle de frontend, uno de backend y uno de repositorio, más dos entradas de configuración de plataforma. Además el post-it del front nombra acá una tecnología ('React JS') que el Structural no nombraba. Se extrajo lo que dice este tablero, aunque contradiga al Structural; la comparación corresponde a los skills de mapeo y a la auditoría.",
+    "CORRECCIÓN POST-EXTRACCIÓN, decisión humana del 2026-08-04: el usuario declaró el stack —backend en Node, frontend en TypeScript— y pidió que los COM reflejen el estado vigente, no el literal del tablero. Dos stickies de este COM se editaron en consecuencia y ya NO son copia literal de la imagen: D1-RT-01 decía en el tablero 'Node.js o Python, por definir' y quedó como 'Node.js' (la alternativa Python queda descartada); D1-BND-01 decía 'Front: web app React JS' y quedó como 'Front: web app React + TypeScript'. El resto del COM sigue siendo copia fiel. La auditoría de fidelidad debe excluir estos dos IDs: no son errores de lectura.",
+    "No se observaron etiquetas de autor en las esquinas de los post-its, así que no hubo que descartar texto de autoría de ningún 'text'.",
+    "Cada post-it trae una línea en negrita y, en varios casos, una segunda línea de letra chica dentro del MISMO rectángulo. Ambas van en un único 'text', colapsadas a espacio, según §2 del contrato.",
+    "Los bbox son estimados por lectura visual sobre la página renderizada a aproximadamente 1647×1029 px. Localizan el post-it; no son medición exacta.",
+    "No se observaron agrupadores (rectángulos con rótulo suelto). Todos los stickies llevan parent null.",
+    "Las quince secciones del vocabulario están pobladas; empty_sections queda vacío."
+  ]
+}

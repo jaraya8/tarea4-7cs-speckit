@@ -105,8 +105,13 @@ asciende a `SPEC/` lo hace anonimizado (regla R6 y R-T de §4).
 Se aplican **en orden**. La primera que coincide decide el destino del post-it. Ninguna
 regla puede agregar información que no esté en el canvas.
 
+**`R-N` va primero y gana siempre**: se evalúa antes que R1 y antes que la tabla de destinos
+del skill, porque un post-it que declara una ausencia no puede producir el artefacto que su
+sección esperaba.
+
 | Regla | Patrón detectado | Produce |
 |---|---|---|
+| **R-N** | El post-it **declara la ausencia** de lo que su sección esperaba (`No aplica`, `No aplica — componente de backend`, `No se gestiona directamente — delegado al proveedor`) | Declaración de **alcance negativo** en `SPEC/assumptions`, con el texto literal. **Nunca un FR, nunca una entidad**, cualquiera sea la sección de origen |
 | **R1** | Sustantivo de dominio (`Publicaciones científicas (Papers)`) | Entidad en `SPEC/entities`, **con atributos abiertos** |
 | **R2** | Verbo de acción + objeto (`Redactar entradas de blog`) | FR en `SPEC/fr` + escenario feliz y de error en `SPEC/acceptance` |
 | **R3** | Nombre de interfaz o endpoint (`Auth Callback Endpoint`) | FR de integración con dirección y contraparte; el nombre del producto se traslada a `PLAN/technical-context` |
@@ -114,6 +119,19 @@ regla puede agregar información que no esté en el canvas.
 | **R5** | Verbo de mejora sin métrica (`Reducir duplicidad`) | Criterio en `SPEC/sc` + duda de métrica. **Nunca un FR.** |
 | **R6** | Tecnología nombrada (`Proxy Nginx`, `PostgreSQL`) | `PLAN/technical-context` + límite en `CONST/constraints`. **Fuera de `SPEC/`.** |
 | **R7** | Imposibilidad o límite externo (`Sistema u-papers no expone API`) | Restricción en `SPEC/assumptions` + FR compensatorio explícito, con la causa citada |
+
+> **Por qué `R-N` existe.** El contrato de extracción distingue a propósito una celda
+> **vacía** de una que **dice** "No aplica" (§6 de `extraccion-com.md`): la primera va a
+> `empty_sections`, la segunda es un sticky normal. Esa distinción separa decisión de olvido y
+> hay que preservarla aguas abajo. Pero varias secciones cuya tabla apunta a `SPEC/fr` reciben
+> justamente esas declaraciones, y ahí las dos salidas obvias son malas: forzar un FR desde un
+> "No aplica" **inventa comportamiento**, y dejar el post-it sin destino **rompe la cobertura**,
+> que es una igualdad y bloquea la corrida. `R-N` es la tercera salida.
+>
+> El alcance negativo no es relleno: es la lista de lo que el sistema **no** hace, y sin ella
+> `/speckit-plan` inventa integraciones que nadie pidió. Se descubrió al correr la entrega D1,
+> donde 19 de 231 post-its son declaraciones de ausencia; ver
+> `docs/Hallazgos_Primera_Corrida_D1.md` §2.1.
 
 Tres reglas auxiliares que el documento fuente nombra aparte:
 
@@ -176,6 +194,34 @@ porque `/speckit-plan` los convierte en tablas.
 ```markdown
 - **SC-{nnn}**: {resultado medible}. [NEEDS CLARIFICATION: métrica y línea base]
 ```
+
+### Artefactos de `PLAN/`, `CONST/constraints` y `SPEC/assumptions`
+
+Los destinos que no producen `FR`, `SC`, entidades ni historias también necesitan
+identificador, porque los fragmentos se citan entre sí y `spec-compose` los consolida.
+La forma es:
+
+```
+{FAMILIA}-{CANVAS}-{nnn}
+```
+
+| Familia | Destino |
+|---|---|
+| `AS` | `SPEC/assumptions` — supuestos, dependencias, alcance negativo (R-N) |
+| `CN` | `CONST/constraints` |
+| `TC` | `PLAN/technical-context` |
+| `ST` | `PLAN/structure` |
+| `EC` | `SPEC/edge-cases` |
+
+`{CANVAS}` es la abreviatura del canvas de origen: `BCC`, `ACC`, `SCC`, `STR`, `DEP`, y para
+`functional` el **prefijo del bundle** del censo, que ya cumple esta forma (`ST-API-001`). El
+correlativo es por familia y por canvas, de tres dígitos, partiendo en `001`.
+
+**Sin el canvas en el identificador, los fragmentos colisionan.** No es hipotético: en la
+entrega D1 aparecieron once colisiones —`AS-001` en tres canvas distintos con contenidos
+distintos— y `spec-audit` las reporta como hallazgo estructural. `spec-compose` **no** puede
+arreglarlo: su guardrail prohíbe reescribir fragmentos. Se arregla acá, en el origen. Ver
+`docs/Hallazgos_Primera_Corrida_D1.md` §2.2.
 
 ### Historia de usuario
 

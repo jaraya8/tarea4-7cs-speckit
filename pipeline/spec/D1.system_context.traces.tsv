@@ -1,0 +1,26 @@
+post_it_id	canvas	seccion	texto	regla	destino	id_req
+D1-SU-01	system_context	Source users	Dueño / almacenero ingresa ventas, fiados, abonos y facturas/OC	R1	SPEC/user-stories	ACT-SRC-001
+D1-SU-02	system_context	Source users	Operador de relevo ingresa ventas y cobros	R1	SPEC/user-stories	ACT-SRC-002
+D1-UII-01	system_context	User data input interfaces	Formulario de venta diaria ingreso manual consolidado	R2	SPEC/fr	FR-INT-001
+D1-UII-02	system_context	User data input interfaces	Formulario de registro de fiado vecino + monto	R2	SPEC/fr	FR-INT-002
+D1-UII-03	system_context	User data input interfaces	Formulario de abono / pago de deuda	R2	SPEC/fr	FR-INT-003
+D1-UII-04	system_context	User data input interfaces	Formulario de factura / orden de compra	R2	SPEC/fr	FR-INT-004
+D1-UOI-01	system_context	User data output interfaces	Tablero de flujo de caja diario	R2	SPEC/fr	FR-INT-005
+D1-UOI-02	system_context	User data output interfaces	Tablero financiero de utilidad simple ventas − compras	R2	SPEC/fr	FR-INT-006
+D1-UOI-03	system_context	User data output interfaces	Consulta de cuenta por vecino saldo e historial	R2	SPEC/fr	FR-INT-007
+D1-UOI-04	system_context	User data output interfaces	Alertas de cobro al dueño	R2	SPEC/fr	FR-INT-008
+D1-TU-01	system_context	Target users	Dueño / almacenero consume reportes y alertas	R1	SPEC/user-stories	ACT-TGT-001
+D1-TU-02	system_context	Target users	Operador de relevo consulta saldos	R1	SPEC/user-stories	ACT-TGT-002
+D1-TU-03	system_context	Target users	Cliente / vecino recibe el recordatorio (vía WhatsApp)	R-T	SPEC/user-stories + PLAN/technical-context	ACT-TGT-003
+D1-SS-01	system_context	Source systems	POS del local (preliminar) total de ventas diarias	R7	SPEC/assumptions	AS-SCC-001
+D1-SII-01	system_context	System data input interfaces	Importador de ventas desde POS (preliminar) API o webhook	R4	SPEC/fr	FR-INT-009
+D1-SOI-01	system_context	System data output interfaces	Envío de mensaje de cobro a WhatsApp enlace wa.me o API	R-T	SPEC/fr + PLAN/technical-context	FR-INT-010
+D1-TS-01	system_context	Target systems	WhatsApp canal de recordatorios de cobro	R-T	SPEC/fr + PLAN/technical-context	FR-INT-011
+D1-SR-01	system_context	Source repositories	No aplica — sin repositorios externos (si POS fuese "por archivo", iría aquí)	R7	SPEC/assumptions	AS-SCC-002
+D1-RII-01	system_context	Repository data input interfaces	No aplica	R7	SPEC/assumptions	AS-SCC-003
+D1-ROI-01	system_context	Repository data output interfaces	No aplica	R7	SPEC/assumptions	AS-SCC-004
+D1-TR-01	system_context	Target repositories	No aplica — la BD del sistema es interna (→ Structural Canvas)	R7	SPEC/assumptions	AS-SCC-005
+D1-SD-01	system_context	Source devices	No aplica — sin sensores ni datos propios del dispositivo	R7	SPEC/assumptions	AS-SCC-006
+D1-DII-01	system_context	Device data input interfaces	No aplica	R7	SPEC/assumptions	AS-SCC-007
+D1-DOI-01	system_context	Device data output interfaces	Notificaciones push alertas hacia el teléfono	R3	SPEC/fr	FR-INT-012
+D1-TD-01	system_context	Target devices	Smartphone del dueño / operador receptor de las push	R7	SPEC/assumptions + SPEC/edge-cases	AS-SCC-008|EC-SCC-001

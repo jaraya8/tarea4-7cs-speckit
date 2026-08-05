@@ -4,6 +4,10 @@
 # Claude Code — configuración local de cada persona, no del proyecto
 .claude/settings.local.json
 
+# Material del curso, no del proyecto. Mismo criterio que se aplicó a la fuente 4
+# en el commit 244e39b: los enunciados y el material docente no se versionan acá.
+docs/Tarea_4.pdf
+
 # Nota deliberada: pipeline/ NO se ignora.
 # Los COM y los fragmentos son la evidencia del pipeline. Versionarlos es lo que
 # permite reejecutar los skills sobre la misma entrada y comparar salidas: sin eso

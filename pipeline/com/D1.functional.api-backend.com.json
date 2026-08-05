@@ -1,0 +1,340 @@
+{
+  "source": "docs/Tableros_7Cs_AlmacenConectado_v2.2.pdf#p5",
+  "delivery_id": "D1",
+  "canvas": "functional",
+  "instance": "api-backend",
+  "template": "7Cs v1.1, June 2026",
+  "header": {
+    "system": "Almacén Conectado (v2 · foco financiero y de crédito)",
+    "organization": "Grupo 3 · Taller de Software · Otoño 2026",
+    "canvas": "Functional — Bundle API Backend",
+    "version": "2.2",
+    "date": "Agosto 2026"
+  },
+  "sections": [
+    {
+      "name": "Bundles & components",
+      "stickies": [
+        {
+          "id": "D1-api-backend-BC-01",
+          "text": "Fiados / Cobranza componente complejo → 6.2",
+          "bbox": [16, 130, 167, 170],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-BC-02",
+          "text": "Caja y Finanzas componente complejo → 6.3",
+          "bbox": [16, 180, 163, 220],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-BC-03",
+          "text": "Notificaciones despacho de recordatorios y alertas",
+          "bbox": [16, 230, 200, 270],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-BC-04",
+          "text": "Integración POS (preliminar)",
+          "bbox": [16, 278, 196, 304],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Constraints",
+      "stickies": [
+        {
+          "id": "D1-api-backend-CON-01",
+          "text": "Requiere conectividad sin modo offline",
+          "bbox": [16, 640, 161, 680],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-CON-02",
+          "text": "Sin jerga contable en las salidas",
+          "bbox": [16, 690, 215, 716],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "User inputs",
+      "stickies": [
+        {
+          "id": "D1-api-backend-UIN-01",
+          "text": "No aplica — el usuario interactúa con el frontend",
+          "bbox": [278, 130, 532, 168],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "UI-processing inputs",
+      "stickies": [
+        {
+          "id": "D1-api-backend-UPI-01",
+          "text": "No aplica",
+          "bbox": [278, 305, 347, 328],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "API inputs",
+      "stickies": [
+        {
+          "id": "D1-api-backend-AIN-01",
+          "text": "API command para el frontend venta diaria, fiado, abono, factura/OC, ajuste de caja",
+          "bbox": [278, 430, 483, 481],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-AIN-02",
+          "text": "API query para el frontend saldos, historiales, métricas",
+          "bbox": [278, 489, 445, 528],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-AIN-03",
+          "text": "Webhook de importación POS (preliminar)",
+          "bbox": [278, 548, 485, 588],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Data imports",
+      "stickies": [
+        {
+          "id": "D1-api-backend-DIM-01",
+          "text": "No aplica — salvo variante “archivo POS” (pendiente)",
+          "bbox": [278, 640, 532, 678],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Event handlers",
+      "stickies": [
+        {
+          "id": "D1-api-backend-EH-01",
+          "text": "Al registrar fiado / abono actualiza cuenta y saldo",
+          "bbox": [278, 775, 438, 815],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-EH-02",
+          "text": "Al cierre de jornada consolida la caja",
+          "bbox": [444, 775, 578, 815],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Data objects",
+      "stickies": [
+        {
+          "id": "D1-api-backend-DO-01",
+          "text": "Cuenta de Fiado",
+          "bbox": [663, 130, 772, 155],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-DO-02",
+          "text": "Movimiento de deuda / Abono",
+          "bbox": [778, 130, 970, 155],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-DO-03",
+          "text": "Vecino / Cliente",
+          "bbox": [663, 165, 762, 190],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-DO-04",
+          "text": "Venta Diaria",
+          "bbox": [768, 165, 860, 190],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-DO-05",
+          "text": "Documento de Egreso",
+          "bbox": [663, 199, 808, 224],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-DO-06",
+          "text": "Movimiento de Caja",
+          "bbox": [814, 199, 943, 224],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-DO-07",
+          "text": "Utilidad simple",
+          "bbox": [663, 233, 765, 258],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "User visualizations, reports & notifications",
+      "stickies": [
+        {
+          "id": "D1-api-backend-UVR-01",
+          "text": "Tableros de flujo de caja y utilidad simple",
+          "bbox": [1008, 130, 1215, 168],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-UVR-02",
+          "text": "Consulta por vecino y listado de deudores",
+          "bbox": [1008, 180, 1213, 218],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-UVR-03",
+          "text": "Recordatorio de cobro (WhatsApp) y alertas al dueño",
+          "bbox": [1008, 230, 1215, 268],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "UI-processing outputs",
+      "stickies": [
+        {
+          "id": "D1-api-backend-UPO-01",
+          "text": "Datos para refresco de pantalla saldos, totales y gráficos simples",
+          "bbox": [1008, 305, 1203, 345],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "API outputs",
+      "stickies": [
+        {
+          "id": "D1-api-backend-AOUT-01",
+          "text": "Respuestas API (JSON) al frontend",
+          "bbox": [1008, 430, 1210, 470],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-AOUT-02",
+          "text": "Command API a WhatsApp envío del mensaje de cobro",
+          "bbox": [1008, 480, 1180, 520],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-AOUT-03",
+          "text": "Push al dispositivo",
+          "bbox": [1186, 480, 1316, 507],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Data exports",
+      "stickies": [
+        {
+          "id": "D1-api-backend-DEX-01",
+          "text": "Exportar resumen financiero (opcional)",
+          "bbox": [1008, 645, 1213, 685],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Event triggers",
+      "stickies": [
+        {
+          "id": "D1-api-backend-ET-01",
+          "text": "Deuda supera N días",
+          "bbox": [1008, 775, 1143, 801],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-ET-02",
+          "text": "Fin de jornada",
+          "bbox": [1149, 775, 1252, 801],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Helpers",
+      "stickies": [
+        {
+          "id": "D1-api-backend-HLP-01",
+          "text": "Ver canvases por componente (6.2 y 6.3)",
+          "bbox": [278, 908, 518, 934],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Jobs",
+      "stickies": [
+        {
+          "id": "D1-api-backend-JOB-01",
+          "text": "Barrido diario de deudas vencidas (preliminar)",
+          "bbox": [1008, 908, 1213, 948],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-JOB-02",
+          "text": "Cierre de caja nocturno programado",
+          "bbox": [1008, 957, 1213, 996],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Technology stack",
+      "stickies": [
+        {
+          "id": "D1-api-backend-TST-01",
+          "text": "Backend: Node.js",
+          "bbox": [1391, 130, 1543, 170],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-TST-02",
+          "text": "DB: PostgreSQL",
+          "bbox": [1391, 180, 1500, 206],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-TST-03",
+          "text": "Mensajería: WhatsApp API / wa.me",
+          "bbox": [1391, 218, 1595, 258],
+          "parent": null
+        },
+        {
+          "id": "D1-api-backend-TST-04",
+          "text": "API REST",
+          "bbox": [1391, 265, 1463, 291],
+          "parent": null
+        }
+      ]
+    }
+  ],
+  "empty_sections": [],
+  "unreadable": [],
+  "notes": [
+    "Página resuelta desde pipeline/com/D1.indice.json: p5 → functional. El título impreso confirma el ruteo. Es 1 de los 3 Functional Canvas de la entrega; se procesó como corrida propia, sin fusionar con las otras dos.",
+    "Instancia resuelta por la regla 3 (campo Canvas de la cabecera): 'Functional — Bundle API Backend' → tag 'api-backend', normalizado a minúsculas y guiones. El índice había anotado 'bundle_api_backend' con guiones bajos; se corrigió el índice para que ambos artefactos usen el mismo tag.",
+    "RÓTULO, resuelto: la sección de la columna derecha está impresa como 'Technology stack (preliminar)', no como 'Technology stack' del vocabulario cerrado. Se registró con el literal del vocabulario. Consultado el 2026-08-04, el usuario respondió declarando el stack (backend Node, frontend TypeScript), de donde se lee que '(preliminar)' calificaba el estado de las decisiones y no la identidad de la sección. Se mantiene el rótulo del vocabulario y no se reextrae.",
+    "CORRECCIÓN POST-EXTRACCIÓN, decisión humana del 2026-08-04: el usuario declaró el stack —backend en Node, frontend en TypeScript— y pidió que los COM reflejen el estado vigente, no el literal del tablero. Un sticky de este COM se editó en consecuencia y ya NO es copia literal de la imagen: D1-api-backend-TST-01 decía en el tablero 'Backend: Node.js alternativa: Python, por definir' y quedó como 'Backend: Node.js'. El resto del COM sigue siendo copia fiel. La auditoría de fidelidad debe excluir ese ID: no es un error de lectura.",
+    "La decisión de stack se registra además acá para que la consuman los skills de mapeo al armar el contexto técnico de plan.md: backend Node, frontend TypeScript. En este canvas no hay sticky de frontend; la parte de TypeScript se refleja en D1.deployment.com.json.",
+    "La cabecera trae, además de los cinco campos, una anotación en cursiva a la derecha: 'Canvas del bundle de backend (el detalle por componente se refina en 6.2 y 6.3)'. No es ninguno de los cinco campos del esquema y no se registró en 'header'; queda acá como procedencia.",
+    "Cuatro celdas traen un recuadro de borde discontinuo en cursiva: 'User inputs', 'UI-processing inputs' y 'Data imports' con texto que empieza por 'No aplica', y 'Helpers' con 'Ver canvases por componente (6.2 y 6.3)'. Las cuatro se registran como stickies con su texto literal, no como empty_sections, según §6 del contrato. Misma decisión aplicada en los COM de system_context y structural.",
+    "En consecuencia empty_sections queda vacío: las 16 secciones tienen al menos un sticky. Ojo aguas abajo: 4 de los 38 stickies son declaraciones de que no hay contenido, y el marcador para distinguirlos es su propio texto.",
+    "Los cinco pares entrada/salida se asignaron por posición horizontal respecto de la columna 'Data objects' (x≈655-990): entradas x≈270-648, salidas x≈998-1376. Se verificó cada post-it contra ese corte porque los rótulos de cada par difieren en una sola palabra.",
+    "Cada post-it trae una línea en negrita y, en varios casos, una segunda línea de letra chica dentro del MISMO rectángulo. Ambas van en un único 'text', colapsadas a espacio, según §2 del contrato.",
+    "Los bbox son estimados por lectura visual sobre la página renderizada a aproximadamente 1647×1029 px. Localizan el post-it; no son medición exacta.",
+    "No se observaron agrupadores (rectángulos con rótulo suelto). Todos los stickies llevan parent null."
+  ]
+}

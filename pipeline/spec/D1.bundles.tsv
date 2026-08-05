@@ -1,0 +1,6 @@
+bundle	capa	prefijo	post_it_id
+Web App móvil (UI)	frontend	WAM	D1-FE-01
+API Backend (monolito modular)	backend	API	D1-BE-01
+Esquema de base de datos relacional	repository	EBDR	D1-RE-01
+Configuración integración WhatsApp (preliminar)	platform & infrastructure	CIW	D1-PL-01
+Configuración de notificaciones push (preliminar)	platform & infrastructure	CNP	D1-PL-02

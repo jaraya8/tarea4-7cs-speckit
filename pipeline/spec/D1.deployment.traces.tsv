@@ -1,0 +1,30 @@
+post_it_id	canvas	seccion	texto	regla	destino	id_req
+D1-ENV-01	deployment	Environments	Desarrollo	R7	SPEC/assumptions	AS-DEP-001
+D1-ENV-02	deployment	Environments	Pruebas	R7	SPEC/assumptions	AS-DEP-002
+D1-ENV-03	deployment	Environments	Producción entorno descrito en este canvas	R7	SPEC/assumptions	AS-DEP-003
+D1-CON-01	deployment	Constraints	Bajo costo, baja mantención	R7	CONST/constraints + PLAN/technical-context	CN-DEP-001
+D1-CON-02	deployment	Constraints	Requiere conectividad sin modo offline	R7	CONST/constraints + PLAN/technical-context	CN-DEP-002
+D1-BND-01	deployment	Bundles	Front: web app React + TypeScript	R6	PLAN/structure	ST-DEP-001
+D1-BND-02	deployment	Bundles	API Backend (monolito modular) componentes no desplegables por separado	R6	PLAN/structure	ST-DEP-002
+D1-BND-03	deployment	Bundles	Esquema de base de datos	R6	PLAN/structure	ST-DEP-003
+D1-MW-01	deployment	Middleware	PostgreSQL motor de BD: el bundle es el esquema, el motor es middleware	R6	PLAN/technical-context	TC-DEP-001
+D1-RT-01	deployment	Runtime	Node.js	R6	PLAN/technical-context	TC-DEP-002
+D1-RT-02	deployment	Runtime	Browser runtime del frontend web	R6	PLAN/technical-context	TC-DEP-003
+D1-ORC-01	deployment	Orchestration & scheduling	Scheduler / cron (preliminar) cierre de caja nocturno y barrido de deudas	R6	PLAN/technical-context	TC-DEP-004
+D1-CRT-01	deployment	Container runtimes	Docker (preliminar)	R6	PLAN/technical-context	TC-DEP-005
+D1-OS-01	deployment	Operating systems	Linux (servidor)	R6	PLAN/technical-context + SPEC/assumptions	TC-DEP-006|AS-DEP-004
+D1-OS-02	deployment	Operating systems	Android / iOS (smartphone) donde corre el browser	R6	PLAN/technical-context + SPEC/assumptions	TC-DEP-007|AS-DEP-004
+D1-VE-01	deployment	Virtualization engines	No se gestiona directamente — delegado al proveedor cloud (preliminar)	R7	PLAN/technical-context	TC-DEP-008
+D1-CA-01	deployment	Cloud abstractions	PaaS / contenedores gestionados (preliminar) candidato: AWS Fargate	R6	PLAN/technical-context	TC-DEP-009
+D1-CA-02	deployment	Cloud abstractions	Base de datos gestionada (preliminar) candidato: Aurora / RDS PostgreSQL	R6	PLAN/technical-context	TC-DEP-010
+D1-HW-01	deployment	Hardware	Smartphone del dueño / operador (cliente)	R6	PLAN/technical-context	TC-DEP-011
+D1-HW-02	deployment	Hardware	Infraestructura cloud del proveedor	R6	PLAN/technical-context	TC-DEP-012
+D1-LOC-01	deployment	Locations	Local del almacén (cliente)	R7	PLAN/technical-context	TC-DEP-013
+D1-LOC-02	deployment	Locations	Datacenter cloud, región Sudamérica candidata: São Paulo (preliminar)	R6	PLAN/technical-context	TC-DEP-014
+D1-NET-01	deployment	Networks	Internet móvil (3G/4G/WiFi) conectividad requerida para operar	R6	PLAN/technical-context	TC-DEP-015
+D1-NET-02	deployment	Networks	HTTPS / TLS todo el tráfico cifrado — dato financiero sensible	R6	PLAN/technical-context	TC-DEP-016
+D1-INS-01	deployment	Installation	Cliente: sin instalación web app, se accede por browser	R-T	SPEC/assumptions + PLAN/technical-context	AS-DEP-005
+D1-INS-02	deployment	Installation	Servidor: despliegue por contenedores con CI/CD (preliminar)	R-T	SPEC/assumptions + PLAN/technical-context	AS-DEP-006
+D1-OPE-01	deployment	Operation	Monitoreo básico	R7	SPEC/assumptions	AS-DEP-007
+D1-OPE-02	deployment	Operation	Respaldos automáticos de base de datos	R7	SPEC/assumptions	AS-DEP-008
+D1-OPE-03	deployment	Operation	Escalado gestionado por el proveedor (preliminar)	R7	SPEC/assumptions	AS-DEP-009

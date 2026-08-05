@@ -1,0 +1,230 @@
+{
+  "source": "docs/Tableros_7Cs_AlmacenConectado_v2.2.pdf#p4",
+  "delivery_id": "D1",
+  "canvas": "structural",
+  "instance": null,
+  "template": "7Cs v1.1, June 2026",
+  "header": {
+    "system": "Almacén Conectado (v2 · foco financiero y de crédito)",
+    "organization": "Grupo 3 · Taller de Software · Otoño 2026",
+    "canvas": "Structural",
+    "version": "2.2",
+    "date": "Agosto 2026"
+  },
+  "sections": [
+    {
+      "name": "Data input interfaces to frontend bundles",
+      "stickies": [
+        {
+          "id": "D1-FIN-01",
+          "text": "Formularios del System Context venta diaria, fiado, abono, factura/OC",
+          "bbox": [16, 130, 216, 170],
+          "parent": null
+        },
+        {
+          "id": "D1-FIN-02",
+          "text": "Respuestas del backend vía API REST",
+          "bbox": [222, 130, 383, 170],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Frontend bundles",
+      "stickies": [
+        {
+          "id": "D1-FE-01",
+          "text": "Web App móvil (UI) módulos Ventas/Ingresos, Fiados/Cobranza, Compras/Egresos y Reportes",
+          "bbox": [499, 130, 703, 196],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Data output interfaces from frontend bundles",
+      "stickies": [
+        {
+          "id": "D1-FOUT-01",
+          "text": "Tableros y consultas flujo de caja, utilidad simple, cuenta por vecino, alertas",
+          "bbox": [1172, 130, 1377, 182],
+          "parent": null
+        },
+        {
+          "id": "D1-FOUT-02",
+          "text": "Llamadas API al backend",
+          "bbox": [1383, 130, 1545, 168],
+          "parent": null
+        },
+        {
+          "id": "D1-FOUT-03",
+          "text": "Enlace a WhatsApp redirect wa.me para el recordatorio",
+          "bbox": [1172, 192, 1348, 232],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Data input interfaces to backend bundles",
+      "stickies": [
+        {
+          "id": "D1-BIN-01",
+          "text": "API REST desde la app",
+          "bbox": [16, 296, 173, 347],
+          "parent": null
+        },
+        {
+          "id": "D1-BIN-02",
+          "text": "Webhook / importación de POS (preliminar) atendida por el comp. Integración POS",
+          "bbox": [179, 296, 376, 350],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Backend bundles",
+      "stickies": [
+        {
+          "id": "D1-BE-01",
+          "text": "API Backend (monolito modular) único bundle de backend · componentes: Fiados/Cobranza · Caja y Finanzas · Notificaciones · Integración POS (→ Functional)",
+          "bbox": [499, 296, 703, 371],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Data output interfaces from backend bundles",
+      "stickies": [
+        {
+          "id": "D1-BOUT-01",
+          "text": "Respuestas API a la app",
+          "bbox": [1172, 296, 1327, 334],
+          "parent": null
+        },
+        {
+          "id": "D1-BOUT-02",
+          "text": "Mensajes a WhatsApp vía API (comp. Notificaciones)",
+          "bbox": [1333, 296, 1490, 334],
+          "parent": null
+        },
+        {
+          "id": "D1-BOUT-03",
+          "text": "Notificaciones push",
+          "bbox": [1496, 296, 1622, 334],
+          "parent": null
+        },
+        {
+          "id": "D1-BOUT-04",
+          "text": "Consultas al repositorio",
+          "bbox": [1172, 344, 1325, 371],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Data input interfaces to repository bundles",
+      "stickies": [
+        {
+          "id": "D1-RIN-01",
+          "text": "ORM / consultas SQL",
+          "bbox": [16, 485, 157, 511],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Repository bundles",
+      "stickies": [
+        {
+          "id": "D1-RE-01",
+          "text": "Esquema de base de datos relacional ventas, compras, fiados, abonos, caja, vecinos",
+          "bbox": [499, 485, 703, 551],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Data output interfaces from repository bundles",
+      "stickies": [
+        {
+          "id": "D1-ROUT-01",
+          "text": "ORM / consultas SQL",
+          "bbox": [1172, 485, 1313, 511],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Platform & Infrastructure bundles",
+      "stickies": [
+        {
+          "id": "D1-PL-01",
+          "text": "Configuración integración WhatsApp (preliminar) WhatsApp Business API o enlace wa.me",
+          "bbox": [499, 628, 703, 681],
+          "parent": null
+        },
+        {
+          "id": "D1-PL-02",
+          "text": "Configuración de notificaciones push (preliminar) p. ej. FCM",
+          "bbox": [709, 628, 913, 681],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Device bundles",
+      "stickies": [
+        {
+          "id": "D1-DV-01",
+          "text": "No aplica — web app: no se instala ningún artefacto propio en el dispositivo",
+          "bbox": [499, 780, 748, 818],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Constraints",
+      "stickies": [
+        {
+          "id": "D1-CON-01",
+          "text": "Requiere conectividad sin modo offline",
+          "bbox": [16, 912, 161, 952],
+          "parent": null
+        },
+        {
+          "id": "D1-CON-02",
+          "text": "Bajo costo y baja mantención",
+          "bbox": [167, 912, 356, 950],
+          "parent": null
+        },
+        {
+          "id": "D1-CON-03",
+          "text": "Web app principio “móvil primero, móvil único”",
+          "bbox": [362, 912, 545, 952],
+          "parent": null
+        }
+      ]
+    }
+  ],
+  "empty_sections": [
+    "Data input interfaces to platform & infrastructure bundles",
+    "Data output interfaces from platform & infrastructure bundles",
+    "Data input interfaces to device bundles",
+    "Data output interfaces from device bundles"
+  ],
+  "unreadable": [],
+  "notes": [
+    "Página resuelta desde pipeline/com/D1.indice.json: p4 → structural. El título impreso confirma el ruteo.",
+    "El pie dice literalmente 'plantilla 7Cs v1.1, June 2026'; difiere de la cadena esperada '7Cs v1.1 June 2026' solo por una coma. Se asume la misma plantilla y se aplica el vocabulario cerrado.",
+    "CENSO DE BUNDLES (columna central, el dato que el resto del pipeline cotejará): frontend = 1 bundle (D1-FE-01, Web App móvil); backend = 1 bundle (D1-BE-01, API Backend monolito modular); repository = 1 bundle (D1-RE-01, esquema relacional); platform & infrastructure = 2 entradas de configuración (D1-PL-01, D1-PL-02); device = ninguno, con una declaración explícita de 'No aplica' (D1-DV-01).",
+    "El post-it del bundle de backend enumera dentro de su propio texto cuatro componentes —Fiados/Cobranza, Caja y Finanzas, Notificaciones, Integración POS— y remite al Functional. Se copió literal, sin partirlo en cuatro stickies (§6: prohibido dividir). El cotejo entre esos componentes y los tres Functional Canvas que el índice registró corresponde aguas abajo, no a esta extracción.",
+    "'Device bundles' trae un recuadro de borde discontinuo en cursiva que dice 'No aplica — web app: no se instala ningún artefacto propio en el dispositivo'. Se registra como sticky con su texto literal, no como sección vacía, según §6 del contrato. Misma decisión que se aplicó en D1.system_context.com.json.",
+    "Las cuatro secciones de empty_sections están genuinamente vacías: sin post-it y sin recuadro de 'No aplica'. Son las interfaces de entrada y salida de las filas platform & infrastructure y device.",
+    "Las tres columnas se asignaron por posición horizontal: interfaces de entrada x≈8-483, bundles x≈490-1157, interfaces de salida x≈1163-1640. Se verificó cada post-it contra ese corte porque los rótulos de las columnas 1 y 3 son largos y difieren solo en 'to … bundles' / 'from … bundles'.",
+    "Rótulos copiados literales de la plantilla, incluida su inconsistencia de capitalización: 'Platform & Infrastructure bundles' en la fila central, pero 'platform & infrastructure bundles' en minúscula dentro de los rótulos de interfaz.",
+    "'ORM / consultas SQL' aparece idéntico en la interfaz de entrada y en la de salida del repositorio (D1-RIN-01 y D1-ROUT-01). Son dos post-its distintos con dos IDs distintos; no deduplicar.",
+    "Cada post-it trae una línea en negrita y, en varios casos, una segunda línea de letra chica dentro del MISMO rectángulo. Ambas van en un único 'text', colapsadas a espacio, según §2 del contrato.",
+    "Los bbox son estimados por lectura visual sobre la página renderizada a aproximadamente 1647×1029 px. Localizan el post-it; no son medición exacta.",
+    "No se observaron agrupadores (rectángulos con rótulo suelto). Todos los stickies llevan parent null.",
+    "La banda 'Constraints' extraída es la del interior del tablero. El pie de licencia de la plantilla queda fuera del área de secciones y no se extrajo."
+  ]
+}

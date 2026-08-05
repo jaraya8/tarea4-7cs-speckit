@@ -1,0 +1,30 @@
+post_it_id	canvas	seccion	texto	regla	destino	id_req
+D1-fiados-cobranza-BC-01	functional/fiados-cobranza	Bundles & components	Gestor de cuentas de fiado	R1	PLAN/structure	ST-API-006
+D1-fiados-cobranza-BC-02	functional/fiados-cobranza	Bundles & components	Gestor de abonos / pagos	R1	PLAN/structure	ST-API-007
+D1-fiados-cobranza-BC-03	functional/fiados-cobranza	Bundles & components	Generador de recordatorios	R1	PLAN/structure	ST-API-008
+D1-fiados-cobranza-CON-01	functional/fiados-cobranza	Constraints	Máximo 3 toques; tono amable	R7	PLAN/technical-context	TC-API-007
+D1-fiados-cobranza-CON-02	functional/fiados-cobranza	Constraints	Requiere conectividad sin modo offline	R7	PLAN/technical-context	TC-API-008
+D1-fiados-cobranza-UIN-01	functional/fiados-cobranza	User inputs	No aplica — componente de backend	R7	SPEC/assumptions	AS-API-004
+D1-fiados-cobranza-UPI-01	functional/fiados-cobranza	UI-processing inputs	No aplica — validación y búsqueda de vecino en el frontend	R7	SPEC/assumptions	AS-API-005
+D1-fiados-cobranza-AIN-01	functional/fiados-cobranza	API inputs	Registrar fiado vecino + monto (desde el frontend)	R3	SPEC/fr	FR-API-018
+D1-fiados-cobranza-AIN-02	functional/fiados-cobranza	API inputs	Registrar abono / pago	R3	SPEC/fr	FR-API-019
+D1-fiados-cobranza-AIN-03	functional/fiados-cobranza	API inputs	Gatillar recordatorio de cobro	R3	SPEC/fr	FR-API-020
+D1-fiados-cobranza-AIN-04	functional/fiados-cobranza	API inputs	Consultar saldo e historial de un vecino	R3	SPEC/fr	FR-API-021
+D1-fiados-cobranza-DIM-01	functional/fiados-cobranza	Data imports	No aplica — el fiado nace solo del formulario de fiado (ver 1.2)	R7	SPEC/assumptions	AS-API-006
+D1-fiados-cobranza-EH-01	functional/fiados-cobranza	Event handlers	Al registrar fiado crea/actualiza la cuenta	R2	SPEC/fr	FR-API-022
+D1-fiados-cobranza-EH-02	functional/fiados-cobranza	Event handlers	Al registrar abono recalcula el saldo	R2	SPEC/fr	FR-API-023
+D1-fiados-cobranza-DO-01	functional/fiados-cobranza	Data objects	Cuenta de Fiado vecino, saldo, historial	R1	SPEC/entities	ENT-API-008
+D1-fiados-cobranza-DO-02	functional/fiados-cobranza	Data objects	Movimiento de deuda / Abono	R1	SPEC/entities	ENT-API-009
+D1-fiados-cobranza-DO-03	functional/fiados-cobranza	Data objects	Vecino / Cliente identificación y contacto	R1	SPEC/entities	ENT-API-010
+D1-fiados-cobranza-UVR-01	functional/fiados-cobranza	User visualizations, reports & notifications	Consulta de cuenta por vecino	R2	SPEC/fr	FR-API-024
+D1-fiados-cobranza-UVR-02	functional/fiados-cobranza	User visualizations, reports & notifications	Listado de deudores por antigüedad	R2	SPEC/fr	FR-API-025
+D1-fiados-cobranza-UVR-03	functional/fiados-cobranza	User visualizations, reports & notifications	Recordatorio de cobro mensaje listo para WhatsApp	R-T	SPEC/fr + PLAN/technical-context	FR-API-026
+D1-fiados-cobranza-UPO-01	functional/fiados-cobranza	UI-processing outputs	Saldo actualizado datos para refresco en pantalla	R2	SPEC/fr	FR-API-027
+D1-fiados-cobranza-AOUT-01	functional/fiados-cobranza	API outputs	Saldo e historial (JSON)	R3	SPEC/fr	FR-API-028
+D1-fiados-cobranza-AOUT-02	functional/fiados-cobranza	API outputs	Mensaje de cobro hacia WhatsApp command al comp. Notificaciones	R-T	SPEC/fr + PLAN/technical-context	FR-API-029
+D1-fiados-cobranza-DEX-01	functional/fiados-cobranza	Data exports	No aplica	R7	SPEC/assumptions	AS-API-007
+D1-fiados-cobranza-ET-01	functional/fiados-cobranza	Event triggers	Deuda supera N días sugiere enviar recordatorio	R2	SPEC/fr + SPEC/edge-cases	FR-API-030|EC-API-003
+D1-fiados-cobranza-HLP-01	functional/fiados-cobranza	Helpers	Formateador de mensaje de cobro	R2	SPEC/fr	FR-API-031
+D1-fiados-cobranza-HLP-02	functional/fiados-cobranza	Helpers	Cálculo de antigüedad de deuda	R2	SPEC/fr	FR-API-032
+D1-fiados-cobranza-JOB-01	functional/fiados-cobranza	Jobs	Barrido diario de deudas vencidas (preliminar)	R4	SPEC/fr	FR-API-033
+D1-fiados-cobranza-TST-01	functional/fiados-cobranza	Technology stack	Mismo stack del bundle API Backend (6.1)	R6	PLAN/technical-context	TC-API-009

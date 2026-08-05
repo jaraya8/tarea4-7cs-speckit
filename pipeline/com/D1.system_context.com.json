@@ -1,0 +1,258 @@
+{
+  "source": "docs/Tableros_7Cs_AlmacenConectado_v2.2.pdf#p3",
+  "delivery_id": "D1",
+  "canvas": "system_context",
+  "instance": null,
+  "template": "7Cs v1.1, June 2026",
+  "header": {
+    "system": "Almacén Conectado (v2 · foco financiero y de crédito)",
+    "organization": "Grupo 3 · Taller de Software · Otoño 2026",
+    "canvas": "System Context",
+    "version": "2.2",
+    "date": "Agosto 2026"
+  },
+  "sections": [
+    {
+      "name": "Source users",
+      "stickies": [
+        {
+          "id": "D1-SU-01",
+          "text": "Dueño / almacenero ingresa ventas, fiados, abonos y facturas/OC",
+          "bbox": [16, 130, 220, 180],
+          "parent": null
+        },
+        {
+          "id": "D1-SU-02",
+          "text": "Operador de relevo ingresa ventas y cobros",
+          "bbox": [226, 130, 357, 180],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "User data input interfaces",
+      "stickies": [
+        {
+          "id": "D1-UII-01",
+          "text": "Formulario de venta diaria ingreso manual consolidado",
+          "bbox": [398, 130, 564, 170],
+          "parent": null
+        },
+        {
+          "id": "D1-UII-02",
+          "text": "Formulario de registro de fiado vecino + monto",
+          "bbox": [570, 130, 766, 170],
+          "parent": null
+        },
+        {
+          "id": "D1-UII-03",
+          "text": "Formulario de abono / pago de deuda",
+          "bbox": [398, 180, 598, 220],
+          "parent": null
+        },
+        {
+          "id": "D1-UII-04",
+          "text": "Formulario de factura / orden de compra",
+          "bbox": [604, 180, 814, 220],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "User data output interfaces",
+      "stickies": [
+        {
+          "id": "D1-UOI-01",
+          "text": "Tablero de flujo de caja diario",
+          "bbox": [835, 130, 1023, 168],
+          "parent": null
+        },
+        {
+          "id": "D1-UOI-02",
+          "text": "Tablero financiero de utilidad simple ventas − compras",
+          "bbox": [1029, 130, 1230, 182],
+          "parent": null
+        },
+        {
+          "id": "D1-UOI-03",
+          "text": "Consulta de cuenta por vecino saldo e historial",
+          "bbox": [835, 192, 1024, 232],
+          "parent": null
+        },
+        {
+          "id": "D1-UOI-04",
+          "text": "Alertas de cobro al dueño",
+          "bbox": [1030, 192, 1200, 230],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Target users",
+      "stickies": [
+        {
+          "id": "D1-TU-01",
+          "text": "Dueño / almacenero consume reportes y alertas",
+          "bbox": [1272, 130, 1414, 170],
+          "parent": null
+        },
+        {
+          "id": "D1-TU-02",
+          "text": "Operador de relevo consulta saldos",
+          "bbox": [1420, 130, 1548, 170],
+          "parent": null
+        },
+        {
+          "id": "D1-TU-03",
+          "text": "Cliente / vecino recibe el recordatorio (vía WhatsApp)",
+          "bbox": [1272, 180, 1458, 220],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Source systems",
+      "stickies": [
+        {
+          "id": "D1-SS-01",
+          "text": "POS del local (preliminar) total de ventas diarias",
+          "bbox": [16, 405, 184, 445],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "System data input interfaces",
+      "stickies": [
+        {
+          "id": "D1-SII-01",
+          "text": "Importador de ventas desde POS (preliminar) API o webhook",
+          "bbox": [398, 405, 600, 458],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "System data output interfaces",
+      "stickies": [
+        {
+          "id": "D1-SOI-01",
+          "text": "Envío de mensaje de cobro a WhatsApp enlace wa.me o API",
+          "bbox": [835, 405, 1037, 458],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Target systems",
+      "stickies": [
+        {
+          "id": "D1-TS-01",
+          "text": "WhatsApp canal de recordatorios de cobro",
+          "bbox": [1272, 405, 1433, 445],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Source repositories",
+      "stickies": [
+        {
+          "id": "D1-SR-01",
+          "text": "No aplica — sin repositorios externos (si POS fuese \"por archivo\", iría aquí)",
+          "bbox": [16, 616, 266, 654],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Repository data input interfaces",
+      "stickies": [
+        {
+          "id": "D1-RII-01",
+          "text": "No aplica",
+          "bbox": [398, 616, 466, 642],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Repository data output interfaces",
+      "stickies": [
+        {
+          "id": "D1-ROI-01",
+          "text": "No aplica",
+          "bbox": [835, 616, 903, 642],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Target repositories",
+      "stickies": [
+        {
+          "id": "D1-TR-01",
+          "text": "No aplica — la BD del sistema es interna (→ Structural Canvas)",
+          "bbox": [1272, 616, 1523, 654],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Source devices",
+      "stickies": [
+        {
+          "id": "D1-SD-01",
+          "text": "No aplica — sin sensores ni datos propios del dispositivo",
+          "bbox": [16, 816, 266, 854],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Device data input interfaces",
+      "stickies": [
+        {
+          "id": "D1-DII-01",
+          "text": "No aplica",
+          "bbox": [398, 816, 466, 842],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Device data output interfaces",
+      "stickies": [
+        {
+          "id": "D1-DOI-01",
+          "text": "Notificaciones push alertas hacia el teléfono",
+          "bbox": [835, 816, 966, 856],
+          "parent": null
+        }
+      ]
+    },
+    {
+      "name": "Target devices",
+      "stickies": [
+        {
+          "id": "D1-TD-01",
+          "text": "Smartphone del dueño / operador receptor de las push",
+          "bbox": [1272, 816, 1474, 868],
+          "parent": null
+        }
+      ]
+    }
+  ],
+  "empty_sections": [],
+  "unreadable": [],
+  "notes": [
+    "Página resuelta desde pipeline/com/D1.indice.json: p3 → system_context. El título impreso confirma el ruteo.",
+    "El pie dice literalmente 'plantilla 7Cs v1.1, June 2026'; difiere de la cadena esperada '7Cs v1.1 June 2026' solo por una coma. Se asume la misma plantilla y se aplica el vocabulario cerrado.",
+    "DECISIÓN DE EXTRACCIÓN: seis celdas traen un recuadro de borde discontinuo con texto en cursiva que empieza por 'No aplica' (las cuatro de repositories, y 'Source devices' y 'Device data input interfaces'). Se registran como stickies con su texto literal, no como empty_sections, según §6 del contrato y la nota propia de este canvas: vacío y 'No aplica' no son lo mismo. En consecuencia empty_sections queda vacío y las 16 secciones tienen al menos un sticky. Si aguas abajo se necesita separar declaraciones explícitas de contenido real, el marcador es el propio texto del sticky.",
+    "Las cuatro columnas se asignaron por posición horizontal, no por rótulo: origen x≈8-380, interfaz de entrada x≈390-820, interfaz de salida x≈827-1257, destino x≈1264-1640. Se verificó cada post-it contra ese corte porque los rótulos de las columnas 2 y 3 difieren en una sola palabra.",
+    "'Dueño / almacenero' y 'Operador de relevo' aparecen en 'Source users' y también en 'Target users'. No son duplicados: son cuatro post-its distintos con cuatro IDs distintos, porque esos actores entregan y reciben datos. No deduplicar aguas abajo.",
+    "Cada post-it trae una línea en negrita y, en varios casos, una segunda línea de letra chica dentro del MISMO rectángulo. Ambas van en un único 'text', colapsadas a espacio, según §2 del contrato. No son dos post-its.",
+    "Los bbox son estimados por lectura visual sobre la página renderizada a aproximadamente 1647×1029 px. Localizan el post-it; no son medición exacta.",
+    "No se observaron agrupadores (rectángulos con rótulo suelto) en ninguna sección, incluidas 'Source users' y 'Target users', donde son frecuentes. Todos los stickies llevan parent null."
+  ]
+}
