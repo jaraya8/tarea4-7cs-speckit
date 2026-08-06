@@ -4,6 +4,14 @@
 # Claude Code — configuración local de cada persona, no del proyecto
 .claude/settings.local.json
 
+# Node — resguardo, no necesidad. El backend tiene cero dependencias por decisión
+# D2, así que node_modules/ no debería existir nunca. Está acá para que el día que
+# alguien instale algo, el error se vea en el package.json y no en el diff.
+node_modules/
+*.log
+.env
+.env.*
+
 # Material del curso, no del proyecto. Mismo criterio que se aplicó a la fuente 4
 # en el commit 244e39b: los enunciados y el material docente no se versionan acá.
 docs/Tarea_4.pdf

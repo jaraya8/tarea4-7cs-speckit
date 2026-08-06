@@ -1,0 +1,29 @@
+{
+  // Este archivo es SOLO para el editor. Node 22 no lo lee: ejecuta TypeScript por
+  // eliminacion de tipos, sin paso de compilacion (decision D1 de research.md).
+  // Por eso "noEmit": no hay nada que compilar ni directorio generado que ignorar.
+  "compilerOptions": {
+    "target": "ES2023",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "lib": ["ES2023"],
+
+    // No se declara "types": ["node"]. Los tipos de Node son un paquete, y este
+    // proyecto tiene cero dependencias (decision D2). El editor marcara los
+    // modulos node:* como no tipados: es la consecuencia aceptada de esa decision,
+    // no un descuido.
+
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+
+    // Las dos que mantienen el codigo ejecutable por Node sin compilar:
+    // - allowImportingTsExtensions: los imports nombran el archivo .ts real
+    // - erasableSyntaxOnly: prohibe enum, namespace y parametros-propiedad, que
+    //   la eliminacion de tipos no puede borrar
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts"]
+}

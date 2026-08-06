@@ -20,10 +20,17 @@ Es la forma de verificar el corte. **No leas el código para darlo por bueno: c�
 
 ```bash
 cd backend
-node --test tests/
+node --test
 ```
 
-Salida esperada: todas las pruebas pasan, `# fail 0`.
+Salida esperada: **36 pruebas, `# fail 0`**.
+
+> **Corregido durante la implementación.** Este documento decía `node --test tests/`, y
+> **ese comando no funciona** en Node v22.22.2: el corredor intenta cargar `tests` como si
+> fuera un módulo y falla con `Cannot find module`. `node --test` a secas descubre los
+> archivos `*.test.ts` bajo el directorio actual y sí funciona; `node --test tests/*.test.ts`
+> también, porque ahí el glob lo expande el intérprete de comandos. Se deja el primero, que
+> no depende del intérprete.
 
 Los cuatro archivos cubren cosas distintas, y el cuarto es el menos habitual:
 

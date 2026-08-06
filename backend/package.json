@@ -1,0 +1,14 @@
+{
+  "name": "almacen-conectado-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Registrar fiado — FR-API-018 y FR-API-022 del bundle API de Almacen Conectado",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/http/servidor.ts"
+  }
+}
