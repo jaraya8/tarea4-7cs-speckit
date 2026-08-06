@@ -41,23 +41,74 @@ specify version
 
 ```
 .claude/skills/     los 15 skills 7cs-* + los 10 speckit-* que instaló specify init
-.specify/           plantillas, scripts y memoria de Spec Kit v0.15.2
+.specify/           plantillas, scripts y memoria de Spec Kit v0.15.2 — incluye la constitución
 docs/canvasv1/      los seis tableros de ejemplo, en PNG
 docs/               método, decisiones y guía de ejecución
+pipeline/           la salida de los skills: COM, fragmentos, trazas, dudas y auditoría
+specs/              lo que produjo Spec Kit a partir de esos prompts
+backend/            el código del corte que llegó a implementación
 ```
 
 Las salidas —`pipeline/com/` y `pipeline/spec/`— **se versionan a propósito**: son la
 evidencia que permite reejecutar los skills sobre la misma entrada y comparar carácter a
 carácter. No confundir `pipeline/spec/` con `specs/`, que lo crea Spec Kit.
 
+## Los tres entregables de la Tarea 4
+
+| | Entregable | Dónde |
+|---|---|---|
+| 1 | Los skills construidos | [`.claude/skills/`](.claude/skills/) — 15 skills: 1 ingest, 6 extract, 6 map, compose y audit |
+| 2 | Las especificaciones que resultaron de usarlos | [`.specify/memory/constitution.md`](.specify/memory/constitution.md), [`specs/001-almacen-conectado/`](specs/001-almacen-conectado/) y [`specs/002-registrar-fiado/`](specs/002-registrar-fiado/), con la evidencia en [`pipeline/`](pipeline/) |
+| 3 | El código de una funcionalidad de un bundle de backend | [`backend/`](backend/) — bundle `API`, post-it `D1-fiados-cobranza-AIN-01` |
+
+**Las dos especificaciones no se repiten, se anidan.** `001-almacen-conectado` es el sistema
+completo: 52 requisitos y **49 dudas abiertas**, que son su producto más valioso.
+`002-registrar-fiado` es un **corte** de ese documento —un solo requisito— donde las cinco
+dudas que lo bloqueaban se cerraron en una sesión de clarificación, porque es el único que
+llega a plan, tareas y código. Los identificadores `FR-API-nnn` no se renumeran entre uno y
+otro: esa continuidad es la traza.
+
 ## Estado
 
-**Los quince skills están escritos y ninguno se ha ejecutado todavía.** Hasta que se corran
-contra `docs/canvasv1/` y las métricas se contrasten con un inventario hecho a mano, su
-calidad es una hipótesis. El pendiente está ordenado en §12 del documento de decisiones.
+**El pipeline se ejecutó sobre la entrega D1** —los ocho tableros de
+`docs/Tableros_7Cs_AlmacenConectado_v2.2.pdf`— y la auditoría está en
+[`pipeline/spec/D1.auditoria.md`](pipeline/spec/D1.auditoria.md):
 
-Si vas a tomar ese trabajo: la métrica que importa no es que el pipeline termine, sino
-**C = 1,00 con T = 0**.
+| | Meta | Obtenido |
+|---|---|---|
+| **C** cobertura | 1,00 · bloqueante | **1,00** — los 231 post-its tienen destino |
+| **T** contaminación técnica | 0 · bloqueante | **0** — ninguna tecnología se coló en `spec.md` |
+| **A** ambigüedad | sin meta | **0,942** — casi una duda por requisito |
+| **V** verificabilidad | 1,00 | **1,00** — todo requisito de comportamiento tiene escenario |
+
+Un `A` de 0,942 **no es un fracaso del pipeline: es la medición del tablero.** Dice que
+casi cada requisito del sistema completo necesita una respuesta que los canvas no dan, y
+esas 49 preguntas son lo que hay que llevarle al patrocinador antes de escribir más código.
+
+**El corte `002-registrar-fiado` está implementado y verificado**: `POST /fiados`, cero
+dependencias de ejecución y de desarrollo, **36 pruebas en verde**.
+
+```bash
+cd backend && node --test      # Node 22.18+; no hay nada que instalar ni que compilar
+```
+
+Cuatro de esas pruebas viven en
+[`backend/tests/constitucion.test.ts`](backend/tests/constitucion.test.ts) y son las que le
+dan valor al resto: convierten tres principios de la constitución —sin jerga técnica, sin
+tope de crédito, sin datos personales en las trazas— en pruebas que fallan.
+
+**La deuda que se declara en vez de disimularse:** el adaptador de PostgreSQL
+(`backend/src/adaptadores/repositorio-postgres.ts`) **no está cubierto por pruebas**. En
+este entorno no hay motor de base de datos, así que su SQL es revisable pero nadie lo ha
+ejecutado. Todo lo verificado corre sobre el repositorio en memoria.
+
+Y la verificación que importa de verdad no es que las pruebas pasen, sino que se pueda
+seguir un post-it hasta una línea de código:
+
+```text
+D1-fiados-cobranza-AIN-01  ─▶  FR-API-018  ─▶  POST /fiados  ─▶  registrar-fiado.ts  ─▶  su prueba
+        post-it                 requisito         contrato            código
+```
 
 ## Las cuatro métricas
 
